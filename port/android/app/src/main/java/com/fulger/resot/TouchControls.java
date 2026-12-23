@@ -187,6 +187,9 @@ public final class TouchControls extends View implements InputManager.InputDevic
 
     boolean padActive() { return padActive; }
 
+    /** A touch outside this view (the menu button): the screen is the input again. */
+    void touchSeen() { if (padActive) { padActive = false; axisSince = 0; invalidate(); } }
+
     /** Called on the UI thread for gamepad key events and joystick motion. */
     void padInput(boolean button, float magnitude) {
         if (editing) return;

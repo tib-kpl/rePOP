@@ -41,7 +41,7 @@ final class GameMenu extends Dialog {
         static final String NAME = "reSOT";
     }
 
-    interface Actions { void resume(); void launcher(); void quit(); }
+    interface Actions { void resume(); void launcher(); void quit(); int video(); int cycleVideo(); }
 
     private final Actions actions;
     private final float density;
@@ -72,11 +72,20 @@ final class GameMenu extends Dialog {
         return s;
     }
 
+    private String videoText(int mode) {
+        int name = mode == 1 ? R.string.video_zoom : mode == 2 ? R.string.video_original : R.string.video_fill;
+        return getContext().getString(R.string.video_display, getContext().getString(name));
+    }
+
     private Button row(String text, boolean primary, Runnable click) {
         Button b = new Button(getContext());
         b.setText(text);
         b.setAllCaps(true);
         b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, sp(22));
+        b.setMaxLines(2);
+        b.setHorizontallyScrolling(false);
+        // Never break a word letter by letter: shrink the text (min 14 sp) first.
+        b.setAutoSizeTextTypeUniformWithConfiguration(14, 22, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
         b.setLetterSpacing(Theme.LETTER_SPACING);
         b.setTypeface(Typeface.create("serif", Typeface.BOLD));
         b.setTextColor(Theme.TEXT);
@@ -88,7 +97,7 @@ final class GameMenu extends Dialog {
         b.setStateListAnimator(null);
         b.setFocusable(true);
         b.setFocusableInTouchMode(true);
-        b.setOnClickListener(v -> { dismiss(); click.run(); });
+        if (click != null) b.setOnClickListener(v -> { dismiss(); click.run(); });
         return b;
     }
 
@@ -103,9 +112,10 @@ final class GameMenu extends Dialog {
         a.windowAnimations = 0;
         w.setAttributes(a);
         // About 43% of the width (at least 360 dp), up to 90% of the height.
-        int width = Math.max(dp(360), Math.min(Math.round(dm.widthPixels * 0.43f), dm.widthPixels - dp(24)));
+        int width = Math.max(dp(360), Math.min(Math.round(dm.widthPixels * 0.45f), dp(560)));
+        width = Math.min(width, dm.widthPixels - dp(24));
         int maxHeight = Math.round(dm.heightPixels * 0.90f);
-        w.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT);
+        final int panelWidth = width;
 
         LinearLayout panel = new LinearLayout(getContext());
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -142,10 +152,13 @@ final class GameMenu extends Dialog {
 
         LinearLayout list = new LinearLayout(getContext());
         list.setOrientation(LinearLayout.VERTICAL);
+        list.setMinimumWidth(width - dp(56));
         Button resume = row(getContext().getString(R.string.game_menu_resume), true, actions::resume);
         Button launcher = row(getContext().getString(R.string.game_menu_launcher), false, actions::launcher);
         Button quit = row(getContext().getString(R.string.game_menu_quit), false, actions::quit);
-        for (Button b : new Button[] { resume, launcher, quit }) {
+        final Button video = row(videoText(actions.video()), false, null);
+        video.setOnClickListener(v -> video.setText(videoText(actions.cycleVideo()).toUpperCase()));
+        for (Button b : new Button[] { resume, video, launcher, quit }) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.bottomMargin = dp(8);
             list.addView(b, lp);
@@ -169,8 +182,12 @@ final class GameMenu extends Dialog {
         panel.addView(hint, new LinearLayout.LayoutParams(-1, -2));
 
         FrameLayout root = new FrameLayout(getContext());
+        root.setMinimumWidth(panelWidth);
         root.addView(panel, new FrameLayout.LayoutParams(-1, -2));
         setContentView(root);
+        // After the content: the dialog theme otherwise shrinks the window to its content.
+        w.setLayout(panelWidth, WindowManager.LayoutParams.WRAP_CONTENT);
+        w.setGravity(Gravity.CENTER);
         resume.requestFocus();
     }
 

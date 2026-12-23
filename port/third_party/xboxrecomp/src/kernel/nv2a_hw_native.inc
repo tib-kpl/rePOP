@@ -2677,7 +2677,21 @@ static void ng_compose(void)
                     s_ng.movie_composes*1000.0/(now-s_ng.movie_log));
             s_ng.movie_log = now; s_ng.movie_composes = 0;
         }
-        float mw = ph*(4.0f/3.0f), mx = px+(pw-mw)*0.5f;
+        float mw = ph*(4.0f/3.0f), mx = px+(pw-mw)*0.5f, my = py, mh = ph;
+#ifdef __ANDROID__
+        /* RE-SoT: movies are 4:3. VideoMode 0 fills the whole display, 1 zooms
+         * (keeps the aspect, covers, crops), 2 keeps the 4:3 picture. Movies
+         * only: the game frame above keeps its own Hor+ viewport. */
+        {
+            extern int resot_android_video_mode(void);
+            int vm = resot_android_video_mode();
+            if (vm == 0) { mx = 0; mw = (float)bw; my = 0; mh = (float)bh; }
+            else if (vm == 1) {
+                float k = (float)bw/640.0f; if ((float)bh/480.0f > k) k = (float)bh/480.0f;
+                mw = 640*k; mh = 480*k; mx = ((float)bw-mw)*0.5f; my = ((float)bh-mh)*0.5f;
+            }
+        }
+#endif
         if (!s_ng.overlay || s_ng.overlay_w != w || s_ng.overlay_h != h) {
             if (s_ng.overlay) SDL_ReleaseGPUTexture(s_ng.device,s_ng.overlay);
             s_ng.overlay = ng_image(w,h,0,1,SDL_GPU_TEXTUREUSAGE_SAMPLER,SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM);
@@ -2688,8 +2702,8 @@ static void ng_compose(void)
             ng_upload_cycle(s_ng.overlay, pixels, w,h,1,0,1);
             s_ng.overlay_serial = serial;
         }
-        vp.x = mx+rect[0]*mw/640; vp.y = py+rect[1]*ph/480;
-        vp.w = rect[2]*mw/640; vp.h = rect[3]*ph/480;
+        vp.x = mx+rect[0]*mw/640; vp.y = my+rect[1]*mh/480;
+        vp.w = rect[2]*mw/640; vp.h = rect[3]*mh/480;
         ng_blit(s_ng.composed,SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,s_ng.overlay,&vp,NULL,1,15,NULL,0);
     }
     else { s_ng.movie_log = 0; s_ng.movie_composes = 0; }

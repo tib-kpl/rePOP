@@ -121,6 +121,15 @@ int resot_diag_event(void *window, unsigned message, uintptr_t wp, intptr_t lp)
 
 /* ── resot-options.ini ─────────────────────────────────────── */
 
+static volatile int s_video_mode;   /* movies: 0 fill, 1 zoom, 2 original 4:3 */
+static int save_config(void);
+int resot_android_video_mode(void) { return s_video_mode; }
+#include <jni.h>
+JNIEXPORT jint JNICALL Java_com_fulger_resot_GameActivity_nativeGetVideoMode(JNIEnv *env, jclass cls)
+{ (void)env; (void)cls; return s_video_mode; }
+JNIEXPORT void JNICALL Java_com_fulger_resot_GameActivity_nativeSetVideoMode(JNIEnv *env, jclass cls, jint mode)
+{ (void)env; (void)cls; if (mode < 0 || mode > 2) mode = 0; s_video_mode = mode; save_config(); }
+
 static int ini_get(const char *section, const char *key, int fallback)
 {
     char line[256], current[64] = "";
@@ -160,6 +169,7 @@ static int save_config(void)
             s_fps, s_vsync,s_render_scales[s_resolution]);
     fprintf(f,"GraphicsPreset=%d\n",s_post_quality);
     fprintf(f,"GpuTurbo=%d\n",s_gpu_turbo);
+    fprintf(f,"VideoMode=%d\n",s_video_mode);
     fprintf(f,"[Diagnostics]\nConsoleLogs=%d\n",s_console_logs);
     fprintf(f, "[Controls]\nLookSensitivityPercent=%d\n",s_look_sensitivity);
     fprintf(f, "[Game]\nLanguage=%d\nTutorials=%d\n",s_game_language_next,s_tutorials);
@@ -405,6 +415,8 @@ void resot_options_init(void)
     s_game_language_next=s_game_language;
     s_look_sensitivity = resot_look_percent(ini_get("Controls","LookSensitivityPercent",200));
     s_gpu_turbo = ini_get("Graphics","GpuTurbo",0) != 0;
+    s_video_mode = ini_get("Graphics","VideoMode",0);
+    if (s_video_mode < 0 || s_video_mode > 2) s_video_mode = 0;
     {
         extern void resot_android_gpu_turbo_option(int);
         resot_android_gpu_turbo_option(s_gpu_turbo);

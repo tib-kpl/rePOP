@@ -48,6 +48,8 @@ public class GameActivity extends SDLActivity {
     private final Handler thermalHandler = new Handler(Looper.getMainLooper());
     private Runnable thermalRecovery;
     private static native void nativeThermalFrameLimit(int fps);
+    private static native int nativeGetVideoMode();
+    private static native void nativeSetVideoMode(int mode);
     private final PowerManager.OnThermalStatusChangedListener thermalListener = status -> {
         int cap = status >= PowerManager.THERMAL_STATUS_CRITICAL ? 30
                 : status >= PowerManager.THERMAL_STATUS_SEVERE ? 45
@@ -235,6 +237,8 @@ public class GameActivity extends SDLActivity {
             public void resume() {}
             public void launcher() { backToLauncher(); }
             public void quit() { quitGame(); }
+            public int video() { return nativeGetVideoMode(); }
+            public int cycleVideo() { int m = (nativeGetVideoMode() + 1) % 3; nativeSetVideoMode(m); return m; }
         });
         menuDialog.setOnDismissListener(d -> { menuDialog = null; immersive(); });
         menuDialog.setOnShowListener(d -> immersive(menuDialog.getWindow()));
@@ -332,7 +336,12 @@ public class GameActivity extends SDLActivity {
         @Override public boolean onTouchEvent(MotionEvent e) {
             switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                if (hiddenMode) postDelayed(hold, 800);
+                if (hiddenMode) {
+                    // A touch makes the screen the active input again: the controls
+                    // and this button come back; a long press still opens the menu.
+                    if (touchControls != null) touchControls.touchSeen();
+                    postDelayed(hold, 800);
+                }
                 return true;
             case MotionEvent.ACTION_UP:
                 removeCallbacks(hold);

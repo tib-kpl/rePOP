@@ -81,4 +81,8 @@
     <string name="game_menu_launcher">Retour au lanceur</string>
     <string name="game_menu_quit">Quitter le jeu</string>
     <string name="game_menu_hint">A : choisir  •  B : reprendre  •  SELECT+START : fermer</string>
+    <string name="video_display">Affichage vidéo : %1$s</string>
+    <string name="video_fill">Plein écran</string>
+    <string name="video_zoom">Zoom (rogné)</string>
+    <string name="video_original">Original 4:3</string>
 </resources>

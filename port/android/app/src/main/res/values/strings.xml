@@ -81,4 +81,8 @@
     <string name="game_menu_launcher">Back to launcher</string>
     <string name="game_menu_quit">Quit the game</string>
     <string name="game_menu_hint">A: select  •  B: resume  •  SELECT+START: close</string>
+    <string name="video_display">Video display: %1$s</string>
+    <string name="video_fill">Fill screen</string>
+    <string name="video_zoom">Zoom (crop)</string>
+    <string name="video_original">Original 4:3</string>
 </resources>
