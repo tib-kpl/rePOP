@@ -21,7 +21,7 @@ import org.libsdl.app.SDLActivity;
  * with the touch controls over SDL's surface.
  */
 public class GameActivity extends SDLActivity {
-    static final String EXTRA_TARGET = "target", EXTRA_GAME_DIR = "game";
+    static final String EXTRA_TARGET = "target", EXTRA_GAME_DIR = "game", EXTRA_DATA_DIR = "data";
     private TouchControls touchControls;
     private int renderFrameLimit = 60;
     private int thermalFrameLimit;
@@ -61,8 +61,15 @@ public class GameActivity extends SDLActivity {
         return new String[] { "SDL3", retail() ? "resot_retail" : "resot_demo" };
     }
 
+    /** The folder the launcher chose (it runs in another process, so it is passed along). */
+    private java.io.File dataDir() {
+        String dir = getIntent().getStringExtra(EXTRA_DATA_DIR);
+        if (dir != null) return new java.io.File(dir);
+        return GameStorage.root(this);
+    }
+
     @Override protected String[] getArguments() {
-        java.io.File files = getExternalFilesDir(null);
+        java.io.File files = dataDir();
         String game = getIntent().getStringExtra(EXTRA_GAME_DIR);
         if(retail() && game!=null) {
             java.io.File base=files!=null?files:getFilesDir();
@@ -81,7 +88,7 @@ public class GameActivity extends SDLActivity {
     }
 
     @Override protected void onCreate(Bundle savedInstanceState) {
-        DefaultOptions.ensure(this);
+        DefaultOptions.ensure(this, dataDir());
         super.onCreate(savedInstanceState);
         powerManager = (PowerManager)getSystemService(POWER_SERVICE);
         if (powerManager != null) {

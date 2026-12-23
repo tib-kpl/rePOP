@@ -27,7 +27,8 @@ import java.nio.channels.FileChannel;
  * one Android app that runs both games.
  *
  * Games live in the app's external files folder,
- * Android/data/com.fulger.resot/files: xbox-demo and xbox-retail are where
+ * Android/data/com.fulger.resot/files, on the internal storage or on the SD
+ * card (the Storage link, GameStorage): xbox-demo and xbox-retail are where
  * an ISO installation puts them, and any other folder there that holds game
  * files counts too (extracted discs copied over from a computer). Each is
  * identified as the demo or the retail game from default.xbe's SHA-256, as
@@ -73,9 +74,8 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         // to the screen's shape and keeps its links clear of the cutout.
         getWindow().getAttributes().layoutInDisplayCutoutMode =
             WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-        base = getExternalFilesDir(null);
-        if (base == null) base = getFilesDir();
-        DefaultOptions.ensure(this);
+        base = GameStorage.root(this);
+        DefaultOptions.ensure(this, base);
         view = new LauncherView(this, this);
         view.state.gameLanguage = GameLanguage.read(base, GameLanguage.ENGLISH);
         logShare = new LogShare(this);
@@ -205,6 +205,7 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         case LauncherView.BTN_ISO: pickIso(); break;
         case LauncherView.BTN_DRIVER: GpuDrivers.show(this); break;
         case LauncherView.BTN_LOGS: logShare.share(); break;
+        case LauncherView.BTN_STORAGE: chooseStorage(); break;
         case LauncherView.BTN_LANGUAGE: {
             int language = GameLanguage.next(view.state.gameLanguage);
             if (GameLanguage.write(base, language)) {
@@ -246,7 +247,34 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         Intent intent = new Intent(this, GameActivity.class);
         intent.putExtra(GameActivity.EXTRA_TARGET, KIND[kind]);
         intent.putExtra(GameActivity.EXTRA_GAME_DIR, s.dir[kind]);
+        intent.putExtra(GameActivity.EXTRA_DATA_DIR, base.getAbsolutePath());
         startActivity(intent);
+    }
+
+    // ── storage: internal or SD card app folder ──────────────
+
+    private void chooseStorage() {
+        if (view.state.extracting) return;
+        java.util.List<GameStorage.Volume> volumes = GameStorage.volumes(this);
+        String[] items = new String[volumes.size()];
+        int checked = 0;
+        for (int i = 0; i < items.length; i++) {
+            GameStorage.Volume v = volumes.get(i);
+            items[i] = getString(v.internal ? R.string.launcher_storage_internal : R.string.launcher_storage_sd,
+                android.text.format.Formatter.formatFileSize(this, v.free));
+            if (v.dir.equals(base)) checked = i;
+        }
+        new AlertDialog.Builder(this).setTitle(R.string.launcher_storage)
+            .setSingleChoiceItems(items, checked, (dialog, which) -> {
+                dialog.dismiss();
+                GameStorage.choose(this, volumes.get(which).dir);
+                base = volumes.get(which).dir;
+                DefaultOptions.ensure(this, base);
+                view.state.gameLanguage = GameLanguage.read(base, GameLanguage.ENGLISH);
+                view.state.error = "";
+                refresh();
+            })
+            .setNegativeButton(R.string.launcher_cancel, null).show();
     }
 
     // ── installation from the ISO ────────────────────────────

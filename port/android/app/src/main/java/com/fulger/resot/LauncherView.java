@@ -47,7 +47,7 @@ import java.util.Random;
  */
 final class LauncherView extends View {
     static final int BTN_DEMO = 0, BTN_GAME = 1, BTN_ISO = 2, BTN_GITHUB = 3, BTN_CLOSE = 4,
-        BTN_CANCEL = 5, BTN_DRIVER = 6, BTN_LOGS = 7, BTN_LANGUAGE = 8, BTN_COUNT = 9;
+        BTN_CANCEL = 5, BTN_DRIVER = 6, BTN_LOGS = 7, BTN_LANGUAGE = 8, BTN_STORAGE = 9, BTN_COUNT = 10;
     // launcher.c's layout, on its 1000 x 640 plane
     private static final float BASE_W = 1000, BASE_H = 640;
     private static final float LOGO_Y = 0, LOGO_SIZE = 132, TEAL_X = 182, TITLE_Y = 122, TITLE_H = 124, SUB_Y = 256,
@@ -174,6 +174,7 @@ final class LauncherView extends View {
         buttons[BTN_CANCEL].set(cx - CANCEL_W / 2, top + CANCEL_Y, cx + CANCEL_W / 2, top + CANCEL_Y + BTN_H);
         buttons[BTN_LANGUAGE].set(cx - 180, top + 490, cx + 180, top + 514);
         buttons[BTN_LOGS].set(insetLeft+24,20,insetLeft+132,48);
+        buttons[BTN_STORAGE].set(W - 70 - insetRight - 220, 22, W - 70 - insetRight, 48);
     }
 
     // ── state ────────────────────────────────────────────────
@@ -188,6 +189,7 @@ final class LauncherView extends View {
         enabled[BTN_ISO] = enabled[BTN_GITHUB] = enabled[BTN_CLOSE] = enabled[BTN_CANCEL] = true;
         enabled[BTN_DRIVER] = true;
         enabled[BTN_LOGS] = true;
+        enabled[BTN_STORAGE] = true;
         // reSOT 0.4.4: the game language is chosen in reSOT Options only (pause menu,
         // Language page), as on Windows; the launcher no longer offers it.
         enabled[BTN_LANGUAGE] = false;
@@ -696,6 +698,7 @@ final class LauncherView extends View {
                      !state.error.isEmpty() ? 0xFFFF826E : 0xFFFFC878, Paint.Align.CENTER);
             link(canvas, BTN_GITHUB, getContext().getString(R.string.launcher_github), Paint.Align.LEFT, 200);
             link(canvas, BTN_DRIVER, getContext().getString(R.string.launcher_gpu_driver), Paint.Align.CENTER, 90);
+            link(canvas, BTN_STORAGE, getContext().getString(R.string.launcher_storage), Paint.Align.RIGHT, 90);
             link(canvas, BTN_ISO, getContext().getString(R.string.launcher_install_iso), Paint.Align.RIGHT, 150);
         }
         text(canvas, "✕", buttons[BTN_CLOSE].left, buttons[BTN_CLOSE].centerY(), 34, sans, 18,
@@ -770,7 +773,7 @@ final class LauncherView extends View {
 
     private void moveFocus(int step) {
         int[] order = state.extracting ? new int[] { BTN_CANCEL, BTN_LOGS }
-            : new int[] { BTN_DEMO, BTN_GAME, BTN_ISO, BTN_DRIVER, BTN_GITHUB, BTN_LOGS };
+            : new int[] { BTN_DEMO, BTN_GAME, BTN_ISO, BTN_DRIVER, BTN_GITHUB, BTN_STORAGE, BTN_LOGS };
         int at = 0;
         for (int i = 0; i < order.length; i++) if (order[i] == focus) at = i;
         for (int i = 1; i <= order.length; i++) {

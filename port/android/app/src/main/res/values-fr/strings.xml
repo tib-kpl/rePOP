@@ -17,6 +17,9 @@
     <string name="launcher_cancel">Annuler</string>
     <string name="launcher_github">★  github.com/FulGerNet/rePOP</string>
     <string name="launcher_gpu_driver">Pilote GPU…</string>
+    <string name="launcher_storage">Stockage…</string>
+    <string name="launcher_storage_internal">Stockage interne  •  %1$s libres</string>
+    <string name="launcher_storage_sd">Carte SD  •  %1$s libres</string>
     <string name="launcher_install_iso">Installer depuis un ISO…  ▸</string>
     <string name="launcher_logs_tip">Le jeu a planté ? Touchez ici pour les journaux !</string>
     <string name="launcher_no_game_files">Aucun fichier de jeu trouvé : installez une image disque Xbox (ISO) ou copiez le disque extrait dans %1$s ou %2$s.</string>

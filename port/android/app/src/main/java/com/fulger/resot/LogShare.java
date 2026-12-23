@@ -48,7 +48,7 @@ final class LogShare {
                 Map<String,File> extra=new LinkedHashMap<>();
                 logcat(scratch,extra,info);
                 exits(scratch,extra,info);
-                DiagnosticArchive.create(output,new File[]{activity.getExternalFilesDir(null),activity.getFilesDir()},extra,info.toString());
+                DiagnosticArchive.create(output,new File[]{GameStorage.root(activity),activity.getFilesDir()},extra,info.toString());
                 final File ready=output;
                 activity.runOnUiThread(() -> {
                     preparing=false;

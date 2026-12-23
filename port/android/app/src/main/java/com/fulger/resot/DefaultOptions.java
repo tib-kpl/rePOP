@@ -10,9 +10,7 @@ import java.nio.file.Files;
 
 /** Install the bundled platform defaults once; saved preferences survive upgrades. */
 final class DefaultOptions {
-    static void ensure(Context context) {
-        File base=context.getExternalFilesDir(null);
-        if(base==null)base=context.getFilesDir();
+    static void ensure(Context context,File base) {
         File ini=new File(base,"resot-options.ini");
         if(ini.exists())return;
         try(InputStream input=context.getAssets().open("resot-options.ini")) {

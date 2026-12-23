@@ -17,6 +17,9 @@
     <string name="launcher_cancel">Cancel</string>
     <string name="launcher_github">★  github.com/FulGerNet/rePOP</string>
     <string name="launcher_gpu_driver">GPU driver…</string>
+    <string name="launcher_storage">Storage…</string>
+    <string name="launcher_storage_internal">Internal storage  •  %1$s free</string>
+    <string name="launcher_storage_sd">SD card  •  %1$s free</string>
     <string name="launcher_install_iso">Install from ISO…  ▸</string>
     <string name="launcher_logs_tip">The game crashed? Tap here for logs!</string>
     <string name="launcher_no_game_files">No game files found: install from your Xbox disc image (ISO), or copy the extracted disc into %1$s or %2$s.</string>
