@@ -38,9 +38,9 @@ public class GameActivity extends SDLActivity {
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     /** Written while the game runs; the launcher reads it to tell a crash from a clean exit. */
     static final String RUNNING_MARKER = "game-running";
-    /** SELECT and START held together for this long open the game menu. */
-    private static final long CHORD_MS = 700;
-    private final Runnable chordOpen = () -> { if (selectDown && startDown) showGameMenu(); };
+    /** SELECT and START both down open the game menu. */
+    private boolean chordLatched;
+    private int padDevice = -1;
     private final Runnable rehide = this::immersive;
     private int renderFrameLimit = 60;
     private int thermalFrameLimit;
@@ -208,7 +208,7 @@ public class GameActivity extends SDLActivity {
     // -- the game menu: Resume, Back to launcher, Quit --------
 
     private boolean gamepadActive() {
-        return touchControls != null && !touchControls.touchVisible();
+        return touchControls != null && touchControls.padActive();
     }
 
     private void syncMenuButton() {
@@ -217,6 +217,10 @@ public class GameActivity extends SDLActivity {
         uiHandler.postDelayed(syncMenu, 500);
     }
     private final Runnable syncMenu = this::syncMenuButton;
+
+    /** Called from the native SDL gamepad path (input_android.c) on the SDL thread. */
+    @SuppressWarnings("unused")
+    void chordFromNative() { uiHandler.post(this::showGameMenu); }
 
     void showGameMenu() {
         if (menuDialog != null || isFinishing() || isDestroyed()) return;
@@ -234,7 +238,15 @@ public class GameActivity extends SDLActivity {
             .create();
         menuDialog.setOnShowListener(d -> immersive(menuDialog.getWindow()));
         menuDialog.show();
+        // The dialog takes the key-ups: tell SDL the chord buttons are released
+        // so the game does not see START or SELECT held afterwards.
         selectDown = startDown = false;
+        if (padDevice >= 0) {
+            try {
+                org.libsdl.app.SDLControllerManager.onNativePadUp(padDevice, KeyEvent.KEYCODE_BUTTON_SELECT, 314);
+                org.libsdl.app.SDLControllerManager.onNativePadUp(padDevice, KeyEvent.KEYCODE_BUTTON_START, 315);
+            } catch (Throwable ignored) {}
+        }
     }
 
     /** Open the launcher (storage, ISO, language, graphics...) and end this
@@ -253,13 +265,38 @@ public class GameActivity extends SDLActivity {
         finishAndRemoveTask();
     }
 
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {
+        if (touchControls != null && (e.getSource() & android.view.InputDevice.SOURCE_JOYSTICK) == android.view.InputDevice.SOURCE_JOYSTICK
+                && e.getActionMasked() == MotionEvent.ACTION_MOVE) {
+            float m = 0;
+            int[] axes = { MotionEvent.AXIS_X, MotionEvent.AXIS_Y, MotionEvent.AXIS_Z, MotionEvent.AXIS_RZ,
+                MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER, MotionEvent.AXIS_BRAKE, MotionEvent.AXIS_GAS };
+            for (int a : axes) m = Math.max(m, Math.abs(e.getAxisValue(a)));
+            touchControls.padInput(false, m);
+        }
+        return super.dispatchGenericMotionEvent(e);
+    }
+
     @Override public boolean dispatchKeyEvent(KeyEvent event) {
         int code = event.getKeyCode();
+        if (touchControls != null && event.getAction() == KeyEvent.ACTION_DOWN
+                && (KeyEvent.isGamepadButton(code)
+                    || ((event.getSource() & (android.view.InputDevice.SOURCE_GAMEPAD | android.view.InputDevice.SOURCE_DPAD)) != 0
+                        && code != KeyEvent.KEYCODE_BACK && code != KeyEvent.KEYCODE_VOLUME_UP && code != KeyEvent.KEYCODE_VOLUME_DOWN)))
+            { padDevice = event.getDeviceId(); touchControls.padInput(true, 1f); }
         if (code == KeyEvent.KEYCODE_BUTTON_SELECT || code == KeyEvent.KEYCODE_BUTTON_START) {
             boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            padDevice = event.getDeviceId();
             if (code == KeyEvent.KEYCODE_BUTTON_SELECT) selectDown = down; else startDown = down;
-            uiHandler.removeCallbacks(chordOpen);
-            if (selectDown && startDown) uiHandler.postDelayed(chordOpen, CHORD_MS);
+            if (chordLatched) {                 // swallow the rest of the chord
+                if (!selectDown && !startDown) chordLatched = false;
+                return true;
+            }
+            if (selectDown && startDown) {      // both down: open at once
+                chordLatched = true;
+                showGameMenu();
+                return true;
+            }
         }
         return super.dispatchKeyEvent(event);
     }

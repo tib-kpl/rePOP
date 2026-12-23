@@ -117,7 +117,7 @@ public final class TouchControls extends View implements InputManager.InputDevic
             controls[i].x = preferences.getFloat(positionPrefix(controls[i]) + "x" + i, controls[i].x0);
             controls[i].y = preferences.getFloat(positionPrefix(controls[i]) + "y" + i, controls[i].y0);
         }
-        overlay = new TouchOverlayState(preferences.getBoolean("visible", !gamepadConnected()), SystemClock.uptimeMillis());
+        overlay = new TouchOverlayState(preferences.getBoolean("visible", true), SystemClock.uptimeMillis());
         setFocusable(false);
         setContentDescription("reSOT touch controller");
     }
@@ -177,16 +177,31 @@ public final class TouchControls extends View implements InputManager.InputDevic
         return false;
     }
 
-    /** A controller arriving hides the overlay; the toggle brings it back. */
-    @Override public void onInputDeviceAdded(int deviceId) {
-        if (gamepadConnected() && controlsVisible() && !editing) {
-            overlay.setGameplayVisible(false, SystemClock.uptimeMillis()); reset();
+    // The controls hide while a controller is the ACTIVE input (a button, or a
+    // stick/trigger held past a deadzone for a moment) and come back on the
+    // next touch. A controller merely being connected changes nothing.
+    private volatile boolean padActive;
+    private long axisSince;
+    private static final float AXIS_DEADZONE = 0.5f;
+    private static final long AXIS_DEBOUNCE_MS = 150;
+
+    boolean padActive() { return padActive; }
+
+    /** Called on the UI thread for gamepad key events and joystick motion. */
+    void padInput(boolean button, float magnitude) {
+        if (editing) return;
+        if (!button) {
+            long now = SystemClock.uptimeMillis();
+            if (magnitude < AXIS_DEADZONE) { axisSince = 0; return; }
+            if (axisSince == 0) { axisSince = now; return; }
+            if (now - axisSince < AXIS_DEBOUNCE_MS) return;
         }
+        if (!padActive) { padActive = true; reset(); invalidate(); }
     }
+
+    @Override public void onInputDeviceAdded(int deviceId) {}
     @Override public void onInputDeviceRemoved(int deviceId) {
-        if (!gamepadConnected() && !overlay.gameplayVisible()) {
-            overlay.setGameplayVisible(true, SystemClock.uptimeMillis()); invalidate();
-        }
+        if (padActive && !gamepadConnected()) { padActive = false; invalidate(); }
     }
     @Override public void onInputDeviceChanged(int deviceId) {}
 
@@ -246,10 +261,10 @@ public final class TouchControls extends View implements InputManager.InputDevic
 
     private float toolbarY() { return 36; }
     private float navigationY() { return logicalH - 56; }
-    private boolean controlsVisible() { return editing || overlay.controlsVisible(); }
+    private boolean controlsVisible() { return editing || (!padActive && overlay.controlsVisible()); }
     /** The on-screen controls are shown, so touch (not a controller) is the input. */
     boolean touchVisible() { return controlsVisible(); }
-    private boolean navigationVisible() { return !editing && overlay.navigationVisible(); }
+    private boolean navigationVisible() { return !editing && !padActive && overlay.navigationVisible(); }
 
     private int hit(float x, float y) {
         if (inside(x, y, logicalW / 2, toolbarY(), 30)) return TOGGLE;
@@ -274,6 +289,7 @@ public final class TouchControls extends View implements InputManager.InputDevic
 
     @Override public boolean onTouchEvent(MotionEvent e) {
         updateScene();
+        if (padActive && e.getActionMasked() == MotionEvent.ACTION_DOWN) { padActive = false; axisSince = 0; invalidate(); }
         int action = e.getActionMasked(), index = e.getActionIndex(), id = e.getPointerId(index);
         float x = e.getX(index) / scale, y = e.getY(index) / scale;
         switch (action) {

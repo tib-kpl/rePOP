@@ -182,9 +182,43 @@ static void menu_mouse(SDL_WindowID window, float x, float y, int action)
 }
 
 /* Called on the SDL thread for every event (main_android.c). */
+/* SELECT+START (SDL's BACK and START) together open the game's Android menu.
+ * This is the native path, for pads SDL reads itself; GameActivity has the
+ * same chord on Android key events. While the chord is held, START/BACK are
+ * hidden from the game so nothing stays pressed in it after the menu. */
+static volatile int s_chord_hold;
+static int s_chord_back, s_chord_start;
+
+static void chord_open_menu(void)
+{
+    JNIEnv *env = (JNIEnv *)SDL_GetAndroidJNIEnv();
+    jobject activity = (jobject)SDL_GetAndroidActivity();
+    if (!env || !activity) return;
+    jclass cls = (*env)->GetObjectClass(env, activity);
+    jmethodID m = cls ? (*env)->GetMethodID(env, cls, "chordFromNative", "()V") : NULL;
+    if (m) (*env)->CallVoidMethod(env, activity, m);
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    if (cls) (*env)->DeleteLocalRef(env, cls);
+    (*env)->DeleteLocalRef(env, activity);
+}
+
+static void chord_button(int button, int down)
+{
+    if (button == SDL_GAMEPAD_BUTTON_BACK) s_chord_back = down;
+    else if (button == SDL_GAMEPAD_BUTTON_START) s_chord_start = down;
+    else return;
+    if (s_chord_back && s_chord_start) {
+        if (!s_chord_hold) { s_chord_hold = 1; chord_open_menu(); }
+    } else if (!s_chord_back && !s_chord_start) s_chord_hold = 0;
+}
+
 void resot_android_input_event(const SDL_Event *e)
 {
     switch (e->type) {
+    case SDL_EVENT_GAMEPAD_BUTTON_DOWN:
+    case SDL_EVENT_GAMEPAD_BUTTON_UP:
+        chord_button(e->gbutton.button, e->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN);
+        break;
     case SDL_EVENT_GAMEPAD_ADDED:
         SDL_LockMutex(s_pad_lock); open_pad(e->gdevice.which); SDL_UnlockMutex(s_pad_lock);
         break;
@@ -225,6 +259,7 @@ void resot_android_input_event(const SDL_Event *e)
         break;
     case SDL_EVENT_WINDOW_FOCUS_LOST:
     case SDL_EVENT_DID_ENTER_BACKGROUND: {
+        s_chord_back = s_chord_start = s_chord_hold = 0;
         resot_menu_pointer_event(0, 0, 3);
         int vk;
         for (vk = 1; vk < 256; vk++) xbox_FramebufferHostKey(vk, 0);
@@ -309,6 +344,8 @@ DWORD xbox_InputGetState(DWORD port, XBOX_INPUT_STATE *state)
     if (!any)
         return ERROR_DEVICE_NOT_CONNECTED;
     state->dwPacketNumber = ++s_packet[port];
+    if (s_chord_hold)   /* the menu chord is not the game's input */
+        state->Gamepad.wButtons &= (WORD)~(XBOX_GAMEPAD_START | XBOX_GAMEPAD_BACK);
     if (s_host_filter)
         s_host_filter(state, (unsigned)port);
     return ERROR_SUCCESS;
