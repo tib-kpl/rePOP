@@ -80,4 +80,5 @@
     <string name="game_menu_resume">Continuar</string>
     <string name="game_menu_launcher">Volver al lanzador</string>
     <string name="game_menu_quit">Salir del juego</string>
+    <string name="game_menu_hint">Select + Start  •  B para continuar</string>
 </resources>

@@ -104,11 +104,18 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
             if (crashed) //noinspection ResultOfMethodCallIgnored
                 marker.delete();
         }
-        if (getIntent().getBooleanExtra(EXTRA_SHOW_LAUNCHER, false) || crashed) return false;
+        if (getIntent().getBooleanExtra(EXTRA_SHOW_LAUNCHER, false) || crashed) {
+            android.util.Log.i("reSOT", "launcher shown: " + (crashed ? "previous run died at boot" : "requested"));
+            return false;
+        }
         refresh();
         LauncherView.State s = view.state;
         int kind = s.installed[1] && s.exact[1] ? 1 : s.installed[0] && s.exact[0] ? 0 : -1;
-        if (kind < 0 || s.extracting) return false;
+        if (kind < 0 || s.extracting) {
+            android.util.Log.i("reSOT", "launcher shown: no verified game files");
+            return false;
+        }
+        android.util.Log.i("reSOT", "direct launch");
         start(kind);   // a running game is only brought back to the front
         finish();
         return true;

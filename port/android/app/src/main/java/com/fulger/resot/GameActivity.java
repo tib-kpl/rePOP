@@ -33,7 +33,7 @@ public class GameActivity extends SDLActivity {
     static final String EXTRA_TARGET = "target", EXTRA_GAME_DIR = "game", EXTRA_DATA_DIR = "data";
     private TouchControls touchControls;
     private MenuButton menuButton;
-    private AlertDialog menuDialog;
+    private android.app.Dialog menuDialog;
     private boolean leaving, selectDown, startDown;
     private final Handler uiHandler = new Handler(Looper.getMainLooper());
     /** Written while the game runs; the launcher reads it to tell a crash from a clean exit. */
@@ -114,6 +114,10 @@ public class GameActivity extends SDLActivity {
         setCutoutMode(getWindow());
         super.onCreate(savedInstanceState);
         writeRunningMarker();
+        // Only a run that dies within seconds of starting counts as a crash at
+        // boot; after that the marker is gone, so a force-stop, a swipe away or a
+        // system kill later never sends the next start to the launcher.
+        uiHandler.postDelayed(this::clearRunningMarker, 10000);
         powerManager = (PowerManager)getSystemService(POWER_SERVICE);
         if (powerManager != null) {
             powerManager.addThermalStatusListener(getMainExecutor(), thermalListener);
@@ -157,11 +161,16 @@ public class GameActivity extends SDLActivity {
         thermalHandler.removeCallbacksAndMessages(null);
         uiHandler.removeCallbacksAndMessages(null);
         if (menuDialog != null) { menuDialog.dismiss(); menuDialog = null; }
-        if (isFinishing()) new java.io.File(getFilesDir(), RUNNING_MARKER).delete();
+        clearRunningMarker();
         super.onDestroy();
         // One SDL instance and one Xbox address space per process: when the
         // player leaves on purpose, the process goes with the activity.
         if (leaving) android.os.Process.killProcess(android.os.Process.myPid());
+    }
+
+    private void clearRunningMarker() {
+        //noinspection ResultOfMethodCallIgnored
+        new java.io.File(getFilesDir(), RUNNING_MARKER).delete();
     }
 
     private void writeRunningMarker() {
@@ -224,18 +233,12 @@ public class GameActivity extends SDLActivity {
 
     void showGameMenu() {
         if (menuDialog != null || isFinishing() || isDestroyed()) return;
-        CharSequence[] items = {
-            getString(R.string.game_menu_resume),
-            getString(R.string.game_menu_launcher),
-            getString(R.string.game_menu_quit) };
-        menuDialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(R.string.game_menu_title)
-            .setItems(items, (d, which) -> {
-                if (which == 1) backToLauncher();
-                else if (which == 2) quitGame();
-            })
-            .setOnDismissListener(d -> { menuDialog = null; immersive(); })
-            .create();
+        menuDialog = new GameMenu(this, new GameMenu.Actions() {
+            public void resume() {}
+            public void launcher() { backToLauncher(); }
+            public void quit() { quitGame(); }
+        });
+        menuDialog.setOnDismissListener(d -> { menuDialog = null; immersive(); });
         menuDialog.setOnShowListener(d -> immersive(menuDialog.getWindow()));
         menuDialog.show();
         // The dialog takes the key-ups: tell SDL the chord buttons are released
@@ -253,6 +256,7 @@ public class GameActivity extends SDLActivity {
      *  game process: the engine is one run per process, so it is not reused. */
     private void backToLauncher() {
         leaving = true;
+        clearRunningMarker();
         Intent intent = new Intent(this, LauncherActivity.class)
             .putExtra(LauncherActivity.EXTRA_SHOW_LAUNCHER, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -262,6 +266,7 @@ public class GameActivity extends SDLActivity {
 
     private void quitGame() {
         leaving = true;
+        clearRunningMarker();
         finishAndRemoveTask();
     }
 
