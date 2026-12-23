@@ -76,4 +76,8 @@
     <string name="launcher_retail_eu">PAL retail (EU)</string>
     <string name="language_german">German</string>
     <string name="language_italian">Italian</string>
+    <string name="game_menu_title">reSOT menu</string>
+    <string name="game_menu_resume">Resume</string>
+    <string name="game_menu_launcher">Back to launcher</string>
+    <string name="game_menu_quit">Quit the game</string>
 </resources>

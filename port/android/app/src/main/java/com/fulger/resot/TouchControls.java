@@ -247,6 +247,8 @@ public final class TouchControls extends View implements InputManager.InputDevic
     private float toolbarY() { return 36; }
     private float navigationY() { return logicalH - 56; }
     private boolean controlsVisible() { return editing || overlay.controlsVisible(); }
+    /** The on-screen controls are shown, so touch (not a controller) is the input. */
+    boolean touchVisible() { return controlsVisible(); }
     private boolean navigationVisible() { return !editing && overlay.navigationVisible(); }
 
     private int hit(float x, float y) {

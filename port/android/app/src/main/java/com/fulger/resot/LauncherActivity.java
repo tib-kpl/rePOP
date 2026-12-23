@@ -41,6 +41,8 @@ import java.nio.channels.FileChannel;
  * GameActivity.
  */
 public final class LauncherActivity extends Activity implements LauncherView.Listener {
+    /** Set by the game's menu: show the launcher even though the game is ready. */
+    static final String EXTRA_SHOW_LAUNCHER = "show_launcher";
     private static final int PICK_ISO = 1;
     private static final String GITHUB_URL = "https://github.com/tib-kpl/rePOP";
     private static final String[] KIND = { "demo", "retail" };
@@ -78,6 +80,7 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         DefaultOptions.ensure(this, base);
         view = new LauncherView(this, this);
         view.state.gameLanguage = GameLanguage.read(base, GameLanguage.ENGLISH);
+        if (state == null && directLaunch()) return;
         logShare = new LogShare(this);
         setContentView(view);
         view.requestFocus();
@@ -85,6 +88,42 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         if (state != null) askedForIso = state.getBoolean("asked", false);
         resumeLauncher();
         UpdateCheck.start(this);
+    }
+
+    /**
+     * Verified game files and nothing asking for the menu: go straight into
+     * the game. The launcher stays for a first run, missing or unverified
+     * files, a game that did not end cleanly, and when the game's menu opens it.
+     */
+    private boolean directLaunch() {
+        File marker = new File(getFilesDir(), GameActivity.RUNNING_MARKER);
+        boolean crashed = false, running = false;
+        if (marker.exists()) {
+            running = gameProcessAlive(marker);
+            crashed = !running;
+            if (crashed) //noinspection ResultOfMethodCallIgnored
+                marker.delete();
+        }
+        if (getIntent().getBooleanExtra(EXTRA_SHOW_LAUNCHER, false) || crashed) return false;
+        refresh();
+        LauncherView.State s = view.state;
+        int kind = s.installed[1] && s.exact[1] ? 1 : s.installed[0] && s.exact[0] ? 0 : -1;
+        if (kind < 0 || s.extracting) return false;
+        start(kind);   // a running game is only brought back to the front
+        finish();
+        return true;
+    }
+
+    private boolean gameProcessAlive(File marker) {
+        try {
+            String text = new String(java.nio.file.Files.readAllBytes(marker.toPath())).trim();
+            int pid = Integer.parseInt(text);
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            if (am != null && am.getRunningAppProcesses() != null)
+                for (android.app.ActivityManager.RunningAppProcessInfo p : am.getRunningAppProcesses())
+                    if (p.pid == pid && p.processName.endsWith(":game")) return true;
+        } catch (java.io.IOException | RuntimeException ignored) {}
+        return false;
     }
 
     /** No status or navigation bar; a swipe from an edge shows them for a while. */
@@ -118,7 +157,7 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
 
     @Override protected void onResume() {
         super.onResume();
-        if(view != null) resumeLauncher();
+        if(view != null && !isFinishing()) resumeLauncher();
     }
 
     private void resumeLauncher() {

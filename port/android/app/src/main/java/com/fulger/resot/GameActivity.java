@@ -1,5 +1,7 @@
 package com.fulger.resot;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -9,8 +11,15 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.view.Display;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.widget.RelativeLayout;
 
 import org.libsdl.app.SDLActivity;
 
@@ -23,6 +32,16 @@ import org.libsdl.app.SDLActivity;
 public class GameActivity extends SDLActivity {
     static final String EXTRA_TARGET = "target", EXTRA_GAME_DIR = "game", EXTRA_DATA_DIR = "data";
     private TouchControls touchControls;
+    private MenuButton menuButton;
+    private AlertDialog menuDialog;
+    private boolean leaving, selectDown, startDown;
+    private final Handler uiHandler = new Handler(Looper.getMainLooper());
+    /** Written while the game runs; the launcher reads it to tell a crash from a clean exit. */
+    static final String RUNNING_MARKER = "game-running";
+    /** SELECT and START held together for this long open the game menu. */
+    private static final long CHORD_MS = 700;
+    private final Runnable chordOpen = () -> { if (selectDown && startDown) showGameMenu(); };
+    private final Runnable rehide = this::immersive;
     private int renderFrameLimit = 60;
     private int thermalFrameLimit;
     private PowerManager powerManager;
@@ -89,7 +108,12 @@ public class GameActivity extends SDLActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         DefaultOptions.ensure(this, dataDir());
+        // Edge to edge from the first frame, under a cutout too (SDL's own
+        // window style is applied later and again by immersive()).
+        if (android.os.Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        setCutoutMode(getWindow());
         super.onCreate(savedInstanceState);
+        writeRunningMarker();
         powerManager = (PowerManager)getSystemService(POWER_SERVICE);
         if (powerManager != null) {
             powerManager.addThermalStatusListener(getMainExecutor(), thermalListener);
@@ -99,7 +123,15 @@ public class GameActivity extends SDLActivity {
             touchControls = new TouchControls(this);
             mLayout.addView(touchControls, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            menuButton = new MenuButton();
+            int size = Math.round(getResources().getDisplayMetrics().density * 44);
+            int margin = Math.round(getResources().getDisplayMetrics().density * 6);
+            RelativeLayout.LayoutParams lp = new RelativeLayout.LayoutParams(size, size);
+            lp.setMargins(margin, margin, 0, 0);
+            mLayout.addView(menuButton, lp);
+            syncMenuButton();
         }
+        immersive();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         applyRefreshRate();
     }
@@ -108,6 +140,11 @@ public class GameActivity extends SDLActivity {
         super.onResume();
         applyRefreshRate();
         if (touchControls != null) touchControls.start();
+        immersive();
+        // SDL applies its own window style from the native thread once the
+        // window exists; take the bars away again after it has.
+        for (long ms : new long[] { 400, 1500, 4000 }) uiHandler.postDelayed(rehide, ms);
+        syncMenuButton();
     }
 
     @Override protected void onPause() {
@@ -118,7 +155,156 @@ public class GameActivity extends SDLActivity {
     @Override protected void onDestroy() {
         if (powerManager != null) powerManager.removeThermalStatusListener(thermalListener);
         thermalHandler.removeCallbacksAndMessages(null);
+        uiHandler.removeCallbacksAndMessages(null);
+        if (menuDialog != null) { menuDialog.dismiss(); menuDialog = null; }
+        if (isFinishing()) new java.io.File(getFilesDir(), RUNNING_MARKER).delete();
         super.onDestroy();
+        // One SDL instance and one Xbox address space per process: when the
+        // player leaves on purpose, the process goes with the activity.
+        if (leaving) android.os.Process.killProcess(android.os.Process.myPid());
+    }
+
+    private void writeRunningMarker() {
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(getFilesDir(), RUNNING_MARKER))) {
+            out.write(Integer.toString(android.os.Process.myPid()).getBytes());
+        } catch (java.io.IOException ignored) {}
+    }
+
+    // -- full screen ------------------------------------------
+
+    private static void setCutoutMode(Window w) {
+        WindowManager.LayoutParams a = w.getAttributes();
+        a.layoutInDisplayCutoutMode = android.os.Build.VERSION.SDK_INT >= 30
+            ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        w.setAttributes(a);
+    }
+
+    /** Sticky immersive full screen: no status or navigation bar, the surface
+     *  under the cutout and the navigation area; a swipe from an edge shows
+     *  the bars for a moment. */
+    @SuppressWarnings("deprecation")
+    static void immersive(Window w) {
+        w.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        w.clearFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
+        setCutoutMode(w);
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            w.setDecorFitsSystemWindows(false);
+            WindowInsetsController c = w.getInsetsController();
+            if (c != null) {
+                c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                c.hide(WindowInsets.Type.systemBars());
+            }
+        }
+        // Also the legacy flags: SDL's own handler works with them.
+        w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    private void immersive() { immersive(getWindow()); }
+
+    // -- the game menu: Resume, Back to launcher, Quit --------
+
+    private boolean gamepadActive() {
+        return touchControls != null && !touchControls.touchVisible();
+    }
+
+    private void syncMenuButton() {
+        if (menuButton != null) menuButton.setHiddenMode(gamepadActive());
+        uiHandler.removeCallbacks(syncMenu);
+        uiHandler.postDelayed(syncMenu, 500);
+    }
+    private final Runnable syncMenu = this::syncMenuButton;
+
+    void showGameMenu() {
+        if (menuDialog != null || isFinishing() || isDestroyed()) return;
+        CharSequence[] items = {
+            getString(R.string.game_menu_resume),
+            getString(R.string.game_menu_launcher),
+            getString(R.string.game_menu_quit) };
+        menuDialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.game_menu_title)
+            .setItems(items, (d, which) -> {
+                if (which == 1) backToLauncher();
+                else if (which == 2) quitGame();
+            })
+            .setOnDismissListener(d -> { menuDialog = null; immersive(); })
+            .create();
+        menuDialog.setOnShowListener(d -> immersive(menuDialog.getWindow()));
+        menuDialog.show();
+        selectDown = startDown = false;
+    }
+
+    /** Open the launcher (storage, ISO, language, graphics...) and end this
+     *  game process: the engine is one run per process, so it is not reused. */
+    private void backToLauncher() {
+        leaving = true;
+        Intent intent = new Intent(this, LauncherActivity.class)
+            .putExtra(LauncherActivity.EXTRA_SHOW_LAUNCHER, true)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finishAndRemoveTask();
+    }
+
+    private void quitGame() {
+        leaving = true;
+        finishAndRemoveTask();
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        if (code == KeyEvent.KEYCODE_BUTTON_SELECT || code == KeyEvent.KEYCODE_BUTTON_START) {
+            boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            if (code == KeyEvent.KEYCODE_BUTTON_SELECT) selectDown = down; else startDown = down;
+            uiHandler.removeCallbacks(chordOpen);
+            if (selectDown && startDown) uiHandler.postDelayed(chordOpen, CHORD_MS);
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    /** The small translucent button; with a controller as the input it hides
+     *  and a long press on the same corner opens the menu instead. */
+    private final class MenuButton extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private boolean hiddenMode;
+        private final Runnable hold = GameActivity.this::showGameMenu;
+        MenuButton() {
+            super(GameActivity.this);
+            setContentDescription(getString(R.string.game_menu_title));
+            setFocusable(false);
+        }
+        void setHiddenMode(boolean hidden) {
+            if (hidden != hiddenMode) { hiddenMode = hidden; invalidate(); }
+        }
+        @Override protected void onDraw(Canvas c) {
+            if (hiddenMode) return;
+            float w = getWidth(), h = getHeight(), r = w * 0.2f;
+            paint.setColor(0x66000000);
+            c.drawRoundRect(0, 0, w, h, r, r, paint);
+            paint.setColor(0xB3FFFFFF);
+            for (int i = 0; i < 3; i++) {
+                float y = h * (0.32f + 0.18f * i);
+                c.drawRoundRect(w * 0.27f, y - h * 0.03f, w * 0.73f, y + h * 0.03f, h * 0.03f, h * 0.03f, paint);
+            }
+        }
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            switch (e.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                if (hiddenMode) postDelayed(hold, 800);
+                return true;
+            case MotionEvent.ACTION_UP:
+                removeCallbacks(hold);
+                if (!hiddenMode && e.getX() >= 0 && e.getX() <= getWidth() && e.getY() >= 0 && e.getY() <= getHeight())
+                    showGameMenu();
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                removeCallbacks(hold);
+                return true;
+            }
+            return true;
+        }
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -126,6 +312,10 @@ public class GameActivity extends SDLActivity {
             if (hasFocus) touchControls.start(); else touchControls.stop();
         }
         super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {          // after a dialog, the system bars or a swipe
+            immersive();
+            uiHandler.postDelayed(rehide, 300);
+        }
     }
 
     /** Match the selected render cap instead of keeping a 120/144 Hz panel

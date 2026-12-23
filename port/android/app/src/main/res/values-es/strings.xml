@@ -76,4 +76,8 @@
     <string name="launcher_retail_eu">Versión comercial PAL (EU)</string>
     <string name="language_german">Alemán</string>
     <string name="language_italian">Italiano</string>
+    <string name="game_menu_title">Menú de reSOT</string>
+    <string name="game_menu_resume">Continuar</string>
+    <string name="game_menu_launcher">Volver al lanzador</string>
+    <string name="game_menu_quit">Salir del juego</string>
 </resources>
