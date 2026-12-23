@@ -114,10 +114,8 @@ public class GameActivity extends SDLActivity {
         setCutoutMode(getWindow());
         super.onCreate(savedInstanceState);
         writeRunningMarker();
-        // Only a run that dies within seconds of starting counts as a crash at
-        // boot; after that the marker is gone, so a force-stop, a swipe away or a
-        // system kill later never sends the next start to the launcher.
-        uiHandler.postDelayed(this::clearRunningMarker, 10000);
+        // The launcher reads this after the process is gone and asks Android
+        // how it died (ApplicationExitInfo): only a crash shows the launcher.
         powerManager = (PowerManager)getSystemService(POWER_SERVICE);
         if (powerManager != null) {
             powerManager.addThermalStatusListener(getMainExecutor(), thermalListener);
@@ -128,7 +126,7 @@ public class GameActivity extends SDLActivity {
             mLayout.addView(touchControls, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             menuButton = new MenuButton();
-            int size = Math.round(getResources().getDisplayMetrics().density * 44);
+            int size = Math.round(getResources().getDisplayMetrics().density * 52);
             int margin = Math.round(getResources().getDisplayMetrics().density * 6);
             RelativeLayout.LayoutParams lp = new RelativeLayout.LayoutParams(size, size);
             lp.setMargins(margin, margin, 0, 0);

@@ -80,5 +80,5 @@
     <string name="game_menu_resume">Reprendre</string>
     <string name="game_menu_launcher">Retour au lanceur</string>
     <string name="game_menu_quit">Quitter le jeu</string>
-    <string name="game_menu_hint">Select + Start  •  B pour reprendre</string>
+    <string name="game_menu_hint">A : choisir  •  B : reprendre  •  SELECT+START : fermer</string>
 </resources>

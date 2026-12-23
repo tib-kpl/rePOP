@@ -80,5 +80,5 @@
     <string name="game_menu_resume">Resume</string>
     <string name="game_menu_launcher">Back to launcher</string>
     <string name="game_menu_quit">Quit the game</string>
-    <string name="game_menu_hint">Select + Start  •  B to resume</string>
+    <string name="game_menu_hint">A: select  •  B: resume  •  SELECT+START: close</string>
 </resources>

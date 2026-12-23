@@ -100,12 +100,15 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         boolean crashed = false, running = false;
         if (marker.exists()) {
             running = gameProcessAlive(marker);
-            crashed = !running;
+            // A dead process only counts as a crash when Android says it crashed
+            // (or the game itself exited with an error). A force-stop, a swipe
+            // away or a system kill never sends the next start to the launcher.
+            crashed = !running && diedBadly(marker);
             if (crashed) //noinspection ResultOfMethodCallIgnored
                 marker.delete();
         }
         if (getIntent().getBooleanExtra(EXTRA_SHOW_LAUNCHER, false) || crashed) {
-            android.util.Log.i("reSOT", "launcher shown: " + (crashed ? "previous run died at boot" : "requested"));
+            android.util.Log.i("reSOT", "launcher shown: " + (crashed ? "previous run crashed" : "requested"));
             return false;
         }
         refresh();
@@ -119,6 +122,23 @@ public final class LauncherActivity extends Activity implements LauncherView.Lis
         start(kind);   // a running game is only brought back to the front
         finish();
         return true;
+    }
+
+    private boolean diedBadly(File marker) {
+        if (android.os.Build.VERSION.SDK_INT < 30) return false;
+        try {
+            int pid = Integer.parseInt(new String(java.nio.file.Files.readAllBytes(marker.toPath())).trim());
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            for (android.app.ApplicationExitInfo info : am.getHistoricalProcessExitReasons(getPackageName(), pid, 1)) {
+                int r = info.getReason();
+                android.util.Log.i("reSOT", "game process " + pid + " exit reason " + r + " status " + info.getStatus());
+                return r == android.app.ApplicationExitInfo.REASON_CRASH
+                    || r == android.app.ApplicationExitInfo.REASON_CRASH_NATIVE
+                    || r == android.app.ApplicationExitInfo.REASON_INITIALIZATION_FAILURE
+                    || (r == android.app.ApplicationExitInfo.REASON_EXIT_SELF && info.getStatus() != 0);
+            }
+        } catch (java.io.IOException | RuntimeException ignored) {}
+        return false;
     }
 
     private boolean gameProcessAlive(File marker) {
