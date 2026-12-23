@@ -19,7 +19,7 @@ final class UpdateCheck {
             HttpsURLConnection connection = null;
             try {
                 String current=activity.getPackageManager().getPackageInfo(activity.getPackageName(),0).versionName;
-                connection=(HttpsURLConnection)new URL("https://api.github.com/repos/FulGerNet/rePOP/releases/latest").openConnection();
+                connection=(HttpsURLConnection)new URL("https://api.github.com/repos/tib-kpl/rePOP/releases/latest").openConnection();
                 connection.setConnectTimeout(5000); connection.setReadTimeout(5000);
                 connection.setInstanceFollowRedirects(false);
                 connection.setRequestProperty("Accept","application/vnd.github+json");
@@ -39,7 +39,7 @@ final class UpdateCheck {
                 if(release.optBoolean("draft",true) || release.optBoolean("prerelease",true)
                         || !ReleaseVersion.newer(tag,current)) return;
                 // Construct a known GitHub URL; never follow a body-supplied link.
-                Uri uri=Uri.parse("https://github.com/FulGerNet/rePOP/releases/tag/"+tag);
+                Uri uri=Uri.parse("https://github.com/tib-kpl/rePOP/releases/tag/"+tag);
                 activity.runOnUiThread(() -> {
                     if(activity.isFinishing() || activity.isDestroyed()) return;
                     activity.offerUpdate(() -> LauncherDialog.show(activity,activity.getString(R.string.update_title),

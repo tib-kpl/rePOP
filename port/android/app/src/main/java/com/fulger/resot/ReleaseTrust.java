@@ -7,9 +7,9 @@ import java.security.cert.X509Certificate;
 
 /** Offline verification, shared with the release packaging regression test. */
 public final class ReleaseTrust {
-    // Public certificate fingerprint, not a key. Preserve existing update identity.
+    // Public certificate fingerprint, not a key. This fork's own signing key (tib-kpl/rePOP), not the upstream publisher's.
     public static final String CERT_SHA256 =
-        "d96fbfb5607a0fa189f1422d061d071e050910b7c478c5bf4ebd98cae6d92bb4";
+        "d2159855958d586d47568789e0053b018c38fa6e13f42a79a8d666223f07a598";
     public enum Status { TRUSTED, MODIFIED, UNAVAILABLE }
 
     public static Status verify(File apk, int platform) {

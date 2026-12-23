@@ -73,17 +73,41 @@ void resot_menu_pointer_viewport(float aspect)
  * establish the live page stack and text positions; construction globals
  * identify the last page BUILT and must never be used as the active page. */
 #if RESOT_RUNTIME_RETAIL
+#if RESOT_RETAIL_EU
+#define MENU_MANAGER 0x006A36C8u
+#else
 #define MENU_MANAGER 0x007584F0u
+#endif
 #define PAGE_CHILDREN 0x28u
 #define PAGE_SELECTED 0x90u
 #define PAGE_STATE 0x84u
+#if RESOT_RETAIL_EU
+#define TEXT_VTABLE 0x003B3B9Cu
+#else
 #define TEXT_VTABLE 0x0041F838u
+#endif
+#if RESOT_RETAIL_EU
+#define LITERAL_VTABLE 0x003B3B58u
+#else
 #define LITERAL_VTABLE 0x0041F818u /* literal text: constructor 0x00038780 */
+#endif
+#if RESOT_RETAIL_EU
+#define BINK_HANDLE 0x003DBE8Cu
+#else
 #define BINK_HANDLE 0x0044AA1Cu /* 0x0001E970 */
+#endif
+#if RESOT_RETAIL_EU
+#define SCREEN_MANAGER 0x006A3FC8u
+#else
 #define SCREEN_MANAGER 0x00758E34u /* 0x000CFC10 */
+#endif
 #define SCREEN_MODE 0xC8u
 #define SCREEN_RATIO 0xB4u
+#if RESOT_RETAIL_EU
+#define RATIO_TABLE 0x003D123Cu
+#else
 #define RATIO_TABLE 0x0043F904u
+#endif
 #else
 #define MENU_MANAGER 0x0064D1E4u
 #define PAGE_CHILDREN 0x24u

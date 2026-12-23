@@ -1,0 +1,1537 @@
+[
+ {
+  "start": "0x000114FE",
+  "observed": false,
+  "note": "pointer stored at 0x003B0FA8 (.rdata)"
+ },
+ {
+  "start": "0x000118D3",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000118CD (code)"
+ },
+ {
+  "start": "0x000119A8",
+  "observed": false,
+  "note": "pointer stored at 0x003ADAC4 (.rdata)"
+ },
+ {
+  "start": "0x00011E0E",
+  "observed": false,
+  "note": "pointer stored at 0x003B1308 (.rdata)"
+ },
+ {
+  "start": "0x00011EB8",
+  "observed": false,
+  "note": "pointer stored at 0x003AFF14 (.rdata)"
+ },
+ {
+  "start": "0x00012C9B",
+  "observed": false,
+  "note": "pointer stored at 0x003AF2EC (.rdata)"
+ },
+ {
+  "start": "0x00014819",
+  "observed": false,
+  "note": "pointer stored at 0x003ADA38 (.rdata)"
+ },
+ {
+  "start": "0x00016127",
+  "observed": false,
+  "note": "pointer stored at 0x003AFF10 (.rdata)"
+ },
+ {
+  "start": "0x00016B8D",
+  "observed": false,
+  "note": "pointer stored at 0x003B0EA8 (.rdata)"
+ },
+ {
+  "start": "0x00019676",
+  "observed": false,
+  "note": "pointer stored at 0x003C6FBC (.data)"
+ },
+ {
+  "start": "0x00019748",
+  "observed": false,
+  "note": "pointer stored at 0x003ADAAC (.rdata)"
+ },
+ {
+  "start": "0x0001974B",
+  "observed": false,
+  "note": "pointer stored at 0x003AFBE8 (.rdata)"
+ },
+ {
+  "start": "0x0001BFCA",
+  "observed": false,
+  "note": "pointer stored at 0x003AEFE8 (.rdata)"
+ },
+ {
+  "start": "0x0001E479",
+  "observed": false,
+  "note": "pointer stored at 0x003ADCCC (.rdata)"
+ },
+ {
+  "start": "0x0001E47F",
+  "observed": false,
+  "note": "pointer stored at 0x003B14FC (.rdata)"
+ },
+ {
+  "start": "0x0001F07F",
+  "observed": false,
+  "note": "pointer stored at 0x003B0FD4 (.rdata)"
+ },
+ {
+  "start": "0x0001F73E",
+  "observed": false,
+  "note": "pointer stored at 0x003B023C (.rdata)"
+ },
+ {
+  "start": "0x00020E6F",
+  "observed": false,
+  "note": "pointer stored at 0x003C6D84 (.data)"
+ },
+ {
+  "start": "0x00022BBF",
+  "observed": false,
+  "note": "pointer stored at 0x003AF3BC (.rdata)"
+ },
+ {
+  "start": "0x0002436A",
+  "observed": false,
+  "note": "pointer stored at 0x003AEFD4 (.rdata)"
+ },
+ {
+  "start": "0x0002946B",
+  "observed": false,
+  "note": "pointer stored at 0x003AEC54 (.rdata)"
+ },
+ {
+  "start": "0x0002B8A7",
+  "observed": false,
+  "note": "pointer stored at 0x003AEB40 (.rdata)"
+ },
+ {
+  "start": "0x0002BC06",
+  "observed": false,
+  "note": "pointer stored at 0x003AEBAC (.rdata)"
+ },
+ {
+  "start": "0x0002DE9A",
+  "observed": false,
+  "note": "pointer stored at 0x003C6FA0 (.data)"
+ },
+ {
+  "start": "0x0002F23F",
+  "observed": false,
+  "note": "pointer stored at 0x003ADCA8 (.rdata)"
+ },
+ {
+  "start": "0x00030728",
+  "observed": false,
+  "note": "pointer stored at 0x003ADECC (.rdata)"
+ },
+ {
+  "start": "0x000317FB",
+  "observed": false,
+  "note": "pointer stored at 0x003AFF34 (.rdata)"
+ },
+ {
+  "start": "0x00032209",
+  "observed": false,
+  "note": "pointer stored at 0x003B0DF0 (.rdata)"
+ },
+ {
+  "start": "0x00033839",
+  "observed": false,
+  "note": "pointer stored at 0x003AE1D8 (.rdata)"
+ },
+ {
+  "start": "0x00035970",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00016C7D (code)"
+ },
+ {
+  "start": "0x00035D04",
+  "observed": false,
+  "note": "pointer stored at 0x003B0A84 (.rdata)"
+ },
+ {
+  "start": "0x000361EA",
+  "observed": false,
+  "note": "pointer stored at 0x003B00E0 (.rdata)"
+ },
+ {
+  "start": "0x0003DB70",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00016EBC (code)"
+ },
+ {
+  "start": "0x00040026",
+  "observed": false,
+  "note": "pointer stored at 0x003D07D8 (.data)"
+ },
+ {
+  "start": "0x00040027",
+  "observed": false,
+  "note": "pointer stored at 0x003D07DC (.data)"
+ },
+ {
+  "start": "0x00040028",
+  "observed": false,
+  "note": "pointer stored at 0x003D07E0 (.data)"
+ },
+ {
+  "start": "0x0004002A",
+  "observed": false,
+  "note": "pointer stored at 0x003D07E8 (.data)"
+ },
+ {
+  "start": "0x0004002B",
+  "observed": false,
+  "note": "pointer stored at 0x003D07EC (.data)"
+ },
+ {
+  "start": "0x0004002D",
+  "observed": false,
+  "note": "pointer stored at 0x003D07F4 (.data)"
+ },
+ {
+  "start": "0x0004002E",
+  "observed": false,
+  "note": "pointer stored at 0x003D07F8 (.data)"
+ },
+ {
+  "start": "0x0004002F",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00399FF4 (code)"
+ },
+ {
+  "start": "0x000404A7",
+  "observed": false,
+  "note": "pointer stored at 0x003B0304 (.rdata)"
+ },
+ {
+  "start": "0x00040D4A",
+  "observed": false,
+  "note": "pointer stored at 0x003AF1FC (.rdata)"
+ },
+ {
+  "start": "0x0004613F",
+  "observed": false,
+  "note": "pointer stored at 0x003B0E10 (.rdata)"
+ },
+ {
+  "start": "0x0004678E",
+  "observed": false,
+  "note": "pointer stored at 0x003B0B74 (.rdata)"
+ },
+ {
+  "start": "0x0004E87F",
+  "observed": false,
+  "note": "pointer stored at 0x003ADC08 (.rdata)"
+ },
+ {
+  "start": "0x00054EC0",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0001728B (code)"
+ },
+ {
+  "start": "0x000587D6",
+  "observed": false,
+  "note": "pointer stored at 0x003B1238 (.rdata)"
+ },
+ {
+  "start": "0x0005C3CF",
+  "observed": false,
+  "note": "pointer stored at 0x003AFF40 (.rdata)"
+ },
+ {
+  "start": "0x0005CC00",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0005CF70 (code)"
+ },
+ {
+  "start": "0x0005DA5A",
+  "observed": false,
+  "note": "pointer stored at 0x003B0F18 (.rdata)"
+ },
+ {
+  "start": "0x0005DF69",
+  "observed": false,
+  "note": "pointer stored at 0x003B0A74 (.rdata)"
+ },
+ {
+  "start": "0x0005F90D",
+  "observed": false,
+  "note": "pointer stored at 0x003B0E24 (.rdata)"
+ },
+ {
+  "start": "0x00060094",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00170995 (code)"
+ },
+ {
+  "start": "0x0006009C",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x001F9A69 (code)"
+ },
+ {
+  "start": "0x00066B13",
+  "observed": false,
+  "note": "pointer stored at 0x003AEBF4 (.rdata)"
+ },
+ {
+  "start": "0x000721D0",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00080E8C (code)"
+ },
+ {
+  "start": "0x0007EFEA",
+  "observed": false,
+  "note": "pointer stored at 0x003AE040 (.rdata)"
+ },
+ {
+  "start": "0x000800F8",
+  "observed": false,
+  "note": "pointer stored at 0x003C0A90 (.data)"
+ },
+ {
+  "start": "0x000800F9",
+  "observed": false,
+  "note": "pointer stored at 0x003C0A94 (.data)"
+ },
+ {
+  "start": "0x000800FA",
+  "observed": false,
+  "note": "pointer stored at 0x003C0A98 (.data)"
+ },
+ {
+  "start": "0x000800FB",
+  "observed": false,
+  "note": "pointer stored at 0x003C0A9C (.data)"
+ },
+ {
+  "start": "0x000800FC",
+  "observed": false,
+  "note": "pointer stored at 0x003C0AA0 (.data)"
+ },
+ {
+  "start": "0x000800FD",
+  "observed": false,
+  "note": "pointer stored at 0x003C0AA4 (.data)"
+ },
+ {
+  "start": "0x000800FE",
+  "observed": false,
+  "note": "pointer stored at 0x003C0AA8 (.data)"
+ },
+ {
+  "start": "0x000800FF",
+  "observed": false,
+  "note": "pointer stored at 0x003C0AAC (.data)"
+ },
+ {
+  "start": "0x0008B3D0",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00081B56 (code)"
+ },
+ {
+  "start": "0x0008BCD0",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00081B11 (code)"
+ },
+ {
+  "start": "0x0009273D",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00092737 (code)"
+ },
+ {
+  "start": "0x0009475C",
+  "observed": false,
+  "note": "pointer stored at 0x003B0D30 (.rdata)"
+ },
+ {
+  "start": "0x0009861D",
+  "observed": false,
+  "note": "pointer stored at 0x003B0E34 (.rdata)"
+ },
+ {
+  "start": "0x0009E1F6",
+  "observed": false,
+  "note": "pointer stored at 0x003B0240 (.rdata)"
+ },
+ {
+  "start": "0x000A25BE",
+  "observed": false,
+  "note": "pointer stored at 0x003B04E0 (.rdata)"
+ },
+ {
+  "start": "0x000A726F",
+  "observed": false,
+  "note": "pointer stored at 0x003B2864 (.rdata)"
+ },
+ {
+  "start": "0x000AF25B",
+  "observed": false,
+  "note": "pointer stored at 0x003AE5D8 (.rdata)"
+ },
+ {
+  "start": "0x000B23F5",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0028DD86 (code)"
+ },
+ {
+  "start": "0x000B29F1",
+  "observed": false,
+  "note": "pointer stored at 0x003AE234 (.rdata)"
+ },
+ {
+  "start": "0x000B2BBB",
+  "observed": false,
+  "note": "pointer stored at 0x003AE2EC (.rdata)"
+ },
+ {
+  "start": "0x000B3876",
+  "observed": false,
+  "note": "pointer stored at 0x003C72C0 (.data)"
+ },
+ {
+  "start": "0x000B44E4",
+  "observed": false,
+  "note": "pointer stored at 0x003B02A8 (.rdata)"
+ },
+ {
+  "start": "0x000B450B",
+  "observed": false,
+  "note": "pointer stored at 0x003AE110 (.rdata)"
+ },
+ {
+  "start": "0x000B7D84",
+  "observed": false,
+  "note": "pointer stored at 0x003B0608 (.rdata)"
+ },
+ {
+  "start": "0x000B93EE",
+  "observed": false,
+  "note": "pointer stored at 0x003B0AF8 (.rdata)"
+ },
+ {
+  "start": "0x000BC28A",
+  "observed": false,
+  "note": "pointer stored at 0x003B0814 (.rdata)"
+ },
+ {
+  "start": "0x000C1213",
+  "observed": false,
+  "note": "pointer stored at 0x003B07BC (.rdata)"
+ },
+ {
+  "start": "0x000D20D0",
+  "observed": false,
+  "note": "pointer stored at 0x003BD21C (.rdata)"
+ },
+ {
+  "start": "0x000D58F9",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000D58F3 (code)"
+ },
+ {
+  "start": "0x000D64FA",
+  "observed": false,
+  "note": "pointer stored at 0x003AEBDC (.rdata)"
+ },
+ {
+  "start": "0x000E5A0D",
+  "observed": false,
+  "note": "pointer stored at 0x003B07F8 (.rdata)"
+ },
+ {
+  "start": "0x000EB630",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000EB86C (code)"
+ },
+ {
+  "start": "0x000EBBBA",
+  "observed": false,
+  "note": "pointer stored at 0x003B0704 (.rdata)"
+ },
+ {
+  "start": "0x000EE297",
+  "observed": false,
+  "note": "pointer stored at 0x003AE334 (.rdata)"
+ },
+ {
+  "start": "0x000F000E",
+  "observed": false,
+  "note": "pointer stored at 0x003C0B40 (.data)"
+ },
+ {
+  "start": "0x000F000F",
+  "observed": false,
+  "note": "pointer stored at 0x003C39C8 (.data)"
+ },
+ {
+  "start": "0x000FB4B9",
+  "observed": false,
+  "note": "pointer stored at 0x003AE354 (.rdata)"
+ },
+ {
+  "start": "0x001058CB",
+  "observed": false,
+  "note": "pointer stored at 0x003B0454 (.rdata)"
+ },
+ {
+  "start": "0x00112779",
+  "observed": false,
+  "note": "pointer stored at 0x003B0ABC (.rdata)"
+ },
+ {
+  "start": "0x00115FDF",
+  "observed": false,
+  "note": "pointer stored at 0x003AE9DC (.rdata)"
+ },
+ {
+  "start": "0x00167D16",
+  "observed": false,
+  "note": "pointer stored at 0x003B052C (.rdata)"
+ },
+ {
+  "start": "0x00172779",
+  "observed": false,
+  "note": "pointer stored at 0x003C6C74 (.data)"
+ },
+ {
+  "start": "0x001C42F3",
+  "observed": false,
+  "note": "pointer stored at 0x003C6AF8 (.data)"
+ },
+ {
+  "start": "0x001E11A5",
+  "observed": false,
+  "note": "pointer stored at 0x003B07EC (.rdata)"
+ },
+ {
+  "start": "0x0021003E",
+  "observed": false,
+  "note": "pointer stored at 0x003C3C08 (.data)"
+ },
+ {
+  "start": "0x002D0029",
+  "observed": false,
+  "note": "pointer stored at 0x003C4294 (.data)"
+ },
+ {
+  "start": "0x002D002C",
+  "observed": false,
+  "note": "pointer stored at 0x003C3F5C (.data)"
+ },
+ {
+  "start": "0x002D002D",
+  "observed": false,
+  "note": "pointer stored at 0x003C428C (.data)"
+ },
+ {
+  "start": "0x002D002E",
+  "observed": false,
+  "note": "pointer stored at 0x003C42C0 (.data)"
+ },
+ {
+  "start": "0x002F002E",
+  "observed": false,
+  "note": "pointer stored at 0x003C3F90 (.data)"
+ },
+ {
+  "start": "0x002FFDDF",
+  "observed": false,
+  "note": "pointer stored at 0x003B0874 (.rdata)"
+ },
+ {
+  "start": "0x00308260",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x002E62E5 (code)"
+ },
+ {
+  "start": "0x0032525B",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036720B (code)"
+ },
+ {
+  "start": "0x003252D2",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x003675A8 (code)"
+ },
+ {
+  "start": "0x00325322",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x003676C3 (code)"
+ },
+ {
+  "start": "0x00325396",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x003672D7 (code)"
+ },
+ {
+  "start": "0x0032549A",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x003694C9 (code)"
+ },
+ {
+  "start": "0x00325557",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036A775 (code)"
+ },
+ {
+  "start": "0x003255B3",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036ACFC (code)"
+ },
+ {
+  "start": "0x0032565D",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036B9F3 (code)"
+ },
+ {
+  "start": "0x00325699",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036BBA8 (code)"
+ },
+ {
+  "start": "0x00325802",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00375D50 (code)"
+ },
+ {
+  "start": "0x00325816",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00376380 (code)"
+ },
+ {
+  "start": "0x00325976",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00094212 (code)"
+ },
+ {
+  "start": "0x00325CA1",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000D90D8 (code)"
+ },
+ {
+  "start": "0x00325D26",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00092EA2 (code)"
+ },
+ {
+  "start": "0x00325DDB",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00098088 (code)"
+ },
+ {
+  "start": "0x00325E06",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00097DE2 (code)"
+ },
+ {
+  "start": "0x00326301",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00095C18 (code)"
+ },
+ {
+  "start": "0x003264C6",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00095332 (code)"
+ },
+ {
+  "start": "0x00326576",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x00090B02 (code)"
+ },
+ {
+  "start": "0x003265D5",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000E15F8 (code)"
+ },
+ {
+  "start": "0x00326625",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x000E1982 (code)"
+ },
+ {
+  "start": "0x0032891F",
+  "observed": false,
+  "note": "pointer stored at 0x00328980 (D3D)"
+ },
+ {
+  "start": "0x00328942",
+  "observed": false,
+  "note": "pointer stored at 0x00328984 (D3D)"
+ },
+ {
+  "start": "0x0032894F",
+  "observed": false,
+  "note": "pointer stored at 0x00328988 (D3D)"
+ },
+ {
+  "start": "0x00328960",
+  "observed": false,
+  "note": "pointer stored at 0x0032898C (D3D)"
+ },
+ {
+  "start": "0x0032E802",
+  "observed": false,
+  "note": "pointer stored at 0x0032E854 (D3D)"
+ },
+ {
+  "start": "0x0032E80A",
+  "observed": false,
+  "note": "pointer stored at 0x0032E84C (D3D)"
+ },
+ {
+  "start": "0x0032E812",
+  "observed": false,
+  "note": "pointer stored at 0x0032E848 (D3D)"
+ },
+ {
+  "start": "0x0032E81A",
+  "observed": false,
+  "note": "pointer stored at 0x0032E844 (D3D)"
+ },
+ {
+  "start": "0x0032E822",
+  "observed": false,
+  "note": "pointer stored at 0x0032E860 (D3D)"
+ },
+ {
+  "start": "0x0032E82A",
+  "observed": false,
+  "note": "pointer stored at 0x0032E858 (D3D)"
+ },
+ {
+  "start": "0x0032E832",
+  "observed": false,
+  "note": "pointer stored at 0x0032E864 (D3D)"
+ },
+ {
+  "start": "0x0032E83A",
+  "observed": false,
+  "note": "pointer stored at 0x0032E85C (D3D)"
+ },
+ {
+  "start": "0x0032EA6F",
+  "observed": false,
+  "note": "pointer stored at 0x0032EA98 (D3D)"
+ },
+ {
+  "start": "0x0032EA7C",
+  "observed": false,
+  "note": "pointer stored at 0x0032EAA4 (D3D)"
+ },
+ {
+  "start": "0x0032EA89",
+  "observed": false,
+  "note": "pointer stored at 0x0032EA9C (D3D)"
+ },
+ {
+  "start": "0x0032F4B7",
+  "observed": false,
+  "note": "pointer stored at 0x003B0B3C (.rdata)"
+ },
+ {
+  "start": "0x0032FB0B",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC34 (D3D)"
+ },
+ {
+  "start": "0x0032FB35",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC30 (D3D)"
+ },
+ {
+  "start": "0x0032FB53",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC14 (D3D)"
+ },
+ {
+  "start": "0x0032FB6C",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC18 (D3D)"
+ },
+ {
+  "start": "0x0032FB86",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC20 (D3D)"
+ },
+ {
+  "start": "0x0032FBAE",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC24 (D3D)"
+ },
+ {
+  "start": "0x0032FBC5",
+  "observed": false,
+  "note": "pointer stored at 0x0032FC08 (D3D)"
+ },
+ {
+  "start": "0x0033306A",
+  "observed": false,
+  "note": "pointer stored at 0x003330B0 (D3D)"
+ },
+ {
+  "start": "0x00333075",
+  "observed": false,
+  "note": "pointer stored at 0x003330B4 (D3D)"
+ },
+ {
+  "start": "0x00333080",
+  "observed": false,
+  "note": "pointer stored at 0x003330B8 (D3D)"
+ },
+ {
+  "start": "0x0033308B",
+  "observed": false,
+  "note": "pointer stored at 0x003330BC (D3D)"
+ },
+ {
+  "start": "0x00333096",
+  "observed": false,
+  "note": "pointer stored at 0x003330C0 (D3D)"
+ },
+ {
+  "start": "0x003330A1",
+  "observed": false,
+  "note": "pointer stored at 0x003330C4 (D3D)"
+ },
+ {
+  "start": "0x0033C8A6",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD38 (BINK)"
+ },
+ {
+  "start": "0x0033C8FC",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD4C (BINK)"
+ },
+ {
+  "start": "0x0033C968",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD48 (BINK)"
+ },
+ {
+  "start": "0x0033C9D0",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD50 (BINK)"
+ },
+ {
+  "start": "0x0033CA26",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD60 (BINK)"
+ },
+ {
+  "start": "0x0033CB09",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD64 (BINK)"
+ },
+ {
+  "start": "0x0033CB6D",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD78 (BINK)"
+ },
+ {
+  "start": "0x0033CBE7",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD74 (BINK)"
+ },
+ {
+  "start": "0x0033CC5D",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD7C (BINK)"
+ },
+ {
+  "start": "0x0033CCC1",
+  "observed": false,
+  "note": "pointer stored at 0x0033CD8C (BINK)"
+ },
+ {
+  "start": "0x0033DE50",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0033E70A (code)"
+ },
+ {
+  "start": "0x00340240",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0034124A (code)"
+ },
+ {
+  "start": "0x00340520",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0034126F (code)"
+ },
+ {
+  "start": "0x00342F78",
+  "observed": false,
+  "note": "pointer stored at 0x0034191C (BINK)"
+ },
+ {
+  "start": "0x00348360",
+  "observed": false,
+  "note": "pointer stored at 0x006C67EC (BINKDATA)"
+ },
+ {
+  "start": "0x003483B0",
+  "observed": false,
+  "note": "pointer stored at 0x006C67F0 (BINKDATA)"
+ },
+ {
+  "start": "0x00348440",
+  "observed": false,
+  "note": "pointer stored at 0x006C67FC (BINKDATA)"
+ },
+ {
+  "start": "0x003484A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6800 (BINKDATA)"
+ },
+ {
+  "start": "0x00348540",
+  "observed": false,
+  "note": "pointer stored at 0x006C680C (BINKDATA)"
+ },
+ {
+  "start": "0x003485B0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6810 (BINKDATA)"
+ },
+ {
+  "start": "0x00348680",
+  "observed": false,
+  "note": "pointer stored at 0x006C67E4 (BINKDATA)"
+ },
+ {
+  "start": "0x00348750",
+  "observed": false,
+  "note": "pointer stored at 0x006C67E8 (BINKDATA)"
+ },
+ {
+  "start": "0x00348850",
+  "observed": false,
+  "note": "pointer stored at 0x006C67F4 (BINKDATA)"
+ },
+ {
+  "start": "0x00348920",
+  "observed": false,
+  "note": "pointer stored at 0x006C67F8 (BINKDATA)"
+ },
+ {
+  "start": "0x00348A40",
+  "observed": false,
+  "note": "pointer stored at 0x006C6804 (BINKDATA)"
+ },
+ {
+  "start": "0x00348B30",
+  "observed": false,
+  "note": "pointer stored at 0x006C6808 (BINKDATA)"
+ },
+ {
+  "start": "0x00348C80",
+  "observed": false,
+  "note": "pointer stored at 0x006C67DC (BINKDATA)"
+ },
+ {
+  "start": "0x00348CD0",
+  "observed": false,
+  "note": "pointer stored at 0x006C67E0 (BINKDATA)"
+ },
+ {
+  "start": "0x00348D60",
+  "observed": false,
+  "note": "pointer stored at 0x006C67D4 (BINKDATA)"
+ },
+ {
+  "start": "0x00348E20",
+  "observed": false,
+  "note": "pointer stored at 0x006C67D8 (BINKDATA)"
+ },
+ {
+  "start": "0x00348FB0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6768 (BINKDATA)"
+ },
+ {
+  "start": "0x003494E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C68AC (BINKDATA)"
+ },
+ {
+  "start": "0x00349550",
+  "observed": false,
+  "note": "pointer stored at 0x006C68B0 (BINKDATA)"
+ },
+ {
+  "start": "0x00349610",
+  "observed": false,
+  "note": "pointer stored at 0x006C68BC (BINKDATA)"
+ },
+ {
+  "start": "0x00349680",
+  "observed": false,
+  "note": "pointer stored at 0x006C68C0 (BINKDATA)"
+ },
+ {
+  "start": "0x00349750",
+  "observed": false,
+  "note": "pointer stored at 0x006C68CC (BINKDATA)"
+ },
+ {
+  "start": "0x003497E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C68D0 (BINKDATA)"
+ },
+ {
+  "start": "0x003498E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C68A4 (BINKDATA)"
+ },
+ {
+  "start": "0x003499D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C68A8 (BINKDATA)"
+ },
+ {
+  "start": "0x00349B20",
+  "observed": false,
+  "note": "pointer stored at 0x006C68B4 (BINKDATA)"
+ },
+ {
+  "start": "0x00349C10",
+  "observed": false,
+  "note": "pointer stored at 0x006C68B8 (BINKDATA)"
+ },
+ {
+  "start": "0x00349D50",
+  "observed": false,
+  "note": "pointer stored at 0x006C68C4 (BINKDATA)"
+ },
+ {
+  "start": "0x00349E50",
+  "observed": false,
+  "note": "pointer stored at 0x006C68C8 (BINKDATA)"
+ },
+ {
+  "start": "0x00349FC0",
+  "observed": false,
+  "note": "pointer stored at 0x006C689C (BINKDATA)"
+ },
+ {
+  "start": "0x0034A030",
+  "observed": false,
+  "note": "pointer stored at 0x006C68A0 (BINKDATA)"
+ },
+ {
+  "start": "0x0034A0F0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6894 (BINKDATA)"
+ },
+ {
+  "start": "0x0034A1D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6898 (BINKDATA)"
+ },
+ {
+  "start": "0x0034A980",
+  "observed": false,
+  "note": "pointer stored at 0x006C697C (BINKDATA)"
+ },
+ {
+  "start": "0x0034A9E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6980 (BINKDATA)"
+ },
+ {
+  "start": "0x0034AA80",
+  "observed": false,
+  "note": "pointer stored at 0x006C696C (BINKDATA)"
+ },
+ {
+  "start": "0x0034AAD0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6970 (BINKDATA)"
+ },
+ {
+  "start": "0x0034AB60",
+  "observed": false,
+  "note": "pointer stored at 0x006C698C (BINKDATA)"
+ },
+ {
+  "start": "0x0034ACB0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6974 (BINKDATA)"
+ },
+ {
+  "start": "0x0034AD90",
+  "observed": false,
+  "note": "pointer stored at 0x006C6978 (BINKDATA)"
+ },
+ {
+  "start": "0x0034AEC0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6964 (BINKDATA)"
+ },
+ {
+  "start": "0x0034AFA0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6968 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B0D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6984 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B1D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6988 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B340",
+  "observed": false,
+  "note": "pointer stored at 0x006C695C (BINKDATA)"
+ },
+ {
+  "start": "0x0034B390",
+  "observed": false,
+  "note": "pointer stored at 0x006C6960 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B410",
+  "observed": false,
+  "note": "pointer stored at 0x006C6954 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B4E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6958 (BINKDATA)"
+ },
+ {
+  "start": "0x0034B690",
+  "observed": false,
+  "note": "pointer stored at 0x006C68E8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034BBC0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A3C (BINKDATA)"
+ },
+ {
+  "start": "0x0034BC30",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A40 (BINKDATA)"
+ },
+ {
+  "start": "0x0034BD10",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A2C (BINKDATA)"
+ },
+ {
+  "start": "0x0034BD80",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A30 (BINKDATA)"
+ },
+ {
+  "start": "0x0034BE50",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A4C (BINKDATA)"
+ },
+ {
+  "start": "0x0034BEE0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A50 (BINKDATA)"
+ },
+ {
+  "start": "0x0034BFF0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A34 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C0E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A38 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C240",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A24 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C330",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A28 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C490",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A44 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C5A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A48 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C740",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A1C (BINKDATA)"
+ },
+ {
+  "start": "0x0034C7A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A20 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C860",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A14 (BINKDATA)"
+ },
+ {
+  "start": "0x0034C950",
+  "observed": false,
+  "note": "pointer stored at 0x006C6A18 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D080",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AFC (BINKDATA)"
+ },
+ {
+  "start": "0x0034D1D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AEC (BINKDATA)"
+ },
+ {
+  "start": "0x0034D240",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B0C (BINKDATA)"
+ },
+ {
+  "start": "0x0034D2D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B10 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D3E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AF4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D4D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AF8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D650",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AE4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D740",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B04 (BINKDATA)"
+ },
+ {
+  "start": "0x0034D850",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B08 (BINKDATA)"
+ },
+ {
+  "start": "0x0034DA00",
+  "observed": false,
+  "note": "pointer stored at 0x006C6ADC (BINKDATA)"
+ },
+ {
+  "start": "0x0034DA60",
+  "observed": false,
+  "note": "pointer stored at 0x006C6AD4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E140",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BCC (BINKDATA)"
+ },
+ {
+  "start": "0x0034E1E0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BD0 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E2F0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BAC (BINKDATA)"
+ },
+ {
+  "start": "0x0034E360",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BB0 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E430",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BBC (BINKDATA)"
+ },
+ {
+  "start": "0x0034E490",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BC0 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E540",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BC4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E600",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BC8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E730",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BA4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E7D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BA8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E8D0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BB4 (BINKDATA)"
+ },
+ {
+  "start": "0x0034E950",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BB8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EA30",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B9C (BINKDATA)"
+ },
+ {
+  "start": "0x0034EA80",
+  "observed": false,
+  "note": "pointer stored at 0x006C6BA0 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EB10",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B94 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EB80",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B98 (BINKDATA)"
+ },
+ {
+  "start": "0x0034ED10",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B28 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EE00",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B50 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EEA0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B40 (BINKDATA)"
+ },
+ {
+  "start": "0x0034EF60",
+  "observed": false,
+  "note": "pointer stored at 0x006C6B38 (BINKDATA)"
+ },
+ {
+  "start": "0x0034F000",
+  "observed": false,
+  "note": "pointer stored at 0x006C6910 (BINKDATA)"
+ },
+ {
+  "start": "0x0034F140",
+  "observed": false,
+  "note": "pointer stored at 0x006C6900 (BINKDATA)"
+ },
+ {
+  "start": "0x0034F3A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6908 (BINKDATA)"
+ },
+ {
+  "start": "0x0034F6A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C68F8 (BINKDATA)"
+ },
+ {
+  "start": "0x0034F8A0",
+  "observed": false,
+  "note": "pointer stored at 0x006C6790 (BINKDATA)"
+ },
+ {
+  "start": "0x0034FA60",
+  "observed": false,
+  "note": "pointer stored at 0x006C6780 (BINKDATA)"
+ },
+ {
+  "start": "0x00350000",
+  "observed": false,
+  "note": "pointer stored at 0x006C6778 (BINKDATA)"
+ },
+ {
+  "start": "0x00355DAA",
+  "observed": false,
+  "note": "pointer stored at 0x00356030 (D3DX)"
+ },
+ {
+  "start": "0x00355DCB",
+  "observed": false,
+  "note": "pointer stored at 0x00356028 (D3DX)"
+ },
+ {
+  "start": "0x00355DEC",
+  "observed": false,
+  "note": "pointer stored at 0x00356020 (D3DX)"
+ },
+ {
+  "start": "0x00355E0D",
+  "observed": false,
+  "note": "pointer stored at 0x0035601C (D3DX)"
+ },
+ {
+  "start": "0x00355E2E",
+  "observed": false,
+  "note": "pointer stored at 0x00356024 (D3DX)"
+ },
+ {
+  "start": "0x00355E4F",
+  "observed": false,
+  "note": "pointer stored at 0x00356048 (D3DX)"
+ },
+ {
+  "start": "0x00355E70",
+  "observed": false,
+  "note": "pointer stored at 0x00356034 (D3DX)"
+ },
+ {
+  "start": "0x00355E91",
+  "observed": false,
+  "note": "pointer stored at 0x00356018 (D3DX)"
+ },
+ {
+  "start": "0x00355EB2",
+  "observed": false,
+  "note": "pointer stored at 0x0035604C (D3DX)"
+ },
+ {
+  "start": "0x00355ED3",
+  "observed": false,
+  "note": "pointer stored at 0x00356044 (D3DX)"
+ },
+ {
+  "start": "0x00355EF4",
+  "observed": false,
+  "note": "pointer stored at 0x00356058 (D3DX)"
+ },
+ {
+  "start": "0x00355F15",
+  "observed": false,
+  "note": "pointer stored at 0x0035605C (D3DX)"
+ },
+ {
+  "start": "0x00355F36",
+  "observed": false,
+  "note": "pointer stored at 0x00356054 (D3DX)"
+ },
+ {
+  "start": "0x00355F57",
+  "observed": false,
+  "note": "pointer stored at 0x00356050 (D3DX)"
+ },
+ {
+  "start": "0x00355F78",
+  "observed": false,
+  "note": "pointer stored at 0x00356038 (D3DX)"
+ },
+ {
+  "start": "0x00355F99",
+  "observed": false,
+  "note": "pointer stored at 0x0035603C (D3DX)"
+ },
+ {
+  "start": "0x00355FB6",
+  "observed": false,
+  "note": "pointer stored at 0x00356040 (D3DX)"
+ },
+ {
+  "start": "0x00356014",
+  "observed": false,
+  "note": "pointer stored at 0x00356060 (D3DX)"
+ },
+ {
+  "start": "0x0035F37B",
+  "observed": false,
+  "note": "pointer stored at 0x0035F170 (XGRPH)"
+ },
+ {
+  "start": "0x00360A78",
+  "observed": false,
+  "note": "pointer stored at 0x00360954 (XGRPH)"
+ },
+ {
+  "start": "0x0036BB83",
+  "observed": false,
+  "note": "pointer stored as immediate at 0x0036BB7D (code)"
+ },
+ {
+  "start": "0x00372D41",
+  "observed": false,
+  "note": "pointer stored at 0x00372A04 (XGRPH)"
+ },
+ {
+  "start": "0x003A5220",
+  "observed": false,
+  "note": "listed by hand"
+ },
+ {
+  "start": "0x003A5A5E",
+  "observed": false,
+  "note": "pointer stored at 0x003A520C (XPP)"
+ },
+ {
+  "start": "0x003A61E2",
+  "observed": false,
+  "note": "pointer stored at 0x003A515C (XPP)"
+ },
+ {
+  "start": "0x003A6660",
+  "observed": false,
+  "note": "pointer stored at 0x003A50EC (XPP)"
+ },
+ {
+  "start": "0x003A66B2",
+  "observed": false,
+  "note": "pointer stored at 0x003A5134 (XPP)"
+ },
+ {
+  "start": "0x003A6AA6",
+  "observed": false,
+  "note": "pointer stored at 0x003A51CC (XPP)"
+ },
+ {
+  "start": "0x003A70C5",
+  "observed": false,
+  "note": "pointer stored at 0x003A51C8 (XPP)"
+ },
+ {
+  "start": "0x003AA585",
+  "observed": false,
+  "note": "pointer stored at 0x003A5210 (XPP)"
+ }
+]

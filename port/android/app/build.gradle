@@ -18,14 +18,15 @@ android {
         applicationId "com.fulger.resot"
         minSdk 29
         targetSdk 36
-        versionCode 15
-        versionName "0.5.0"
+        versionCode 16
+        versionName "0.5.1"
         ndk {
             abiFilters "arm64-v8a"
         }
         externalNativeBuild {
             cmake {
-                arguments "-DANDROID_PLATFORM=android-29", "-DRESOT_PYTHON=" + python
+                arguments "-DANDROID_PLATFORM=android-29", "-DRESOT_PYTHON=" + python,
+                          "-DRESOT_RETAIL_SOURCE=" + (project.findProperty("resotRetailSource") ?: "xbox-retail")
                 targets "SDL3-shared", "resot_launcher", "resot_demo", "resot_retail", "main_hook", "file_redirect_hook", "gsl_alloc_hook", "hook_impl"
             }
         }

@@ -7,7 +7,7 @@ import android.os.Build;
 import java.io.File;
 
 final class AppIntegrity {
-    static final String RELEASES = "https://github.com/FulGerNet/rePOP/releases/latest";
+    static final String RELEASES = "https://github.com/tib-kpl/rePOP/releases/latest";
     static void check(Activity activity, Runnable ready) {
         new Thread(() -> {
             ReleaseTrust.Status status = ReleaseTrust.verify(

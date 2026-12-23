@@ -42,7 +42,7 @@ import java.nio.channels.FileChannel;
  */
 public final class LauncherActivity extends Activity implements LauncherView.Listener {
     private static final int PICK_ISO = 1;
-    private static final String GITHUB_URL = "https://github.com/FulGerNet/rePOP";
+    private static final String GITHUB_URL = "https://github.com/tib-kpl/rePOP";
     private static final String[] KIND = { "demo", "retail" };
     private static final String[] FOLDER = { "xbox-demo", "xbox-retail" };
 

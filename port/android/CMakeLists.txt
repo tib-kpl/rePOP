@@ -103,8 +103,20 @@ set(HOST_SOURCES
     ${RESOT_ROOT}/port/game/recomp_manual.c
     ${RESOT_ROOT}/port/game/resot_menu_pointer.c)
 
+# Which retail lift libresot_retail is built from: xbox-retail (NTSC executable)
+# or xbox-retail-eu (the European executable itself, SHA-256 F15584C5...).
+# Gradle passes -DRESOT_RETAIL_SOURCE (gradle property resotRetailSource).
+set(RESOT_RETAIL_SOURCE "xbox-retail" CACHE STRING "xbox-retail or xbox-retail-eu")
+if(NOT RESOT_RETAIL_SOURCE MATCHES "^xbox-retail(-eu)?$")
+    message(FATAL_ERROR "RESOT_RETAIL_SOURCE must be xbox-retail or xbox-retail-eu")
+endif()
+
 function(resot_android_game id lib runtime_define)
-    set(dir "${RESOT_ROOT}/source/${id}")
+    set(src_id "${id}")
+    if(id STREQUAL "xbox-retail")
+        set(src_id "${RESOT_RETAIL_SOURCE}")
+    endif()
+    set(dir "${RESOT_ROOT}/source/${src_id}")
     file(GLOB_RECURSE gen CONFIGURE_DEPENDS "${dir}/gen/*.c")
     if(NOT gen)
         message(WARNING "reSOT: ${id} left out of the APK (no lifted sources; run tools/recomp.ps1 -Target ${id})")
@@ -115,7 +127,7 @@ function(resot_android_game id lib runtime_define)
         # EU disc data uses the same lifted NTSC runtime as Windows. Keep
         # its checked image in this locally built library; never map EU code
         # at NTSC addresses. No binary or generated image is published.
-        set(guest_xbe "${RESOT_ROOT}/Assets/${id}/default.xbe")
+        set(guest_xbe "${RESOT_ROOT}/Assets/${src_id}/default.xbe")
         file(READ "${dir}/target.h" facts)
         string(REGEX MATCH "#define[ \t]+RESOT_XBE_SHA256[ \t]+\"([A-Fa-f0-9]+)\"" match "${facts}")
         string(TOUPPER "${CMAKE_MATCH_1}" expected_hash)
@@ -132,6 +144,9 @@ function(resot_android_game id lib runtime_define)
         target_sources(${lib} PRIVATE "${image_asm}" "${CMAKE_CURRENT_LIST_DIR}/src/retail_image.c")
     endif()
     add_dependencies(${lib} resot_native_shaders)
+    if(src_id STREQUAL "xbox-retail-eu")
+        target_compile_definitions(${lib} PRIVATE RESOT_RETAIL_EU=1)
+    endif()
     target_compile_definitions(${lib} PRIVATE ${runtime_define}=1 _GNU_SOURCE
         "RESOT_DEFAULT_ASPECT=\"16:9\"")
     target_include_directories(${lib} PRIVATE
@@ -162,14 +177,18 @@ add_library(resot_launcher SHARED
     ${CMAKE_CURRENT_LIST_DIR}/src/host_files.c
     ${CMAKE_CURRENT_LIST_DIR}/src/sha256.c)
 foreach(other xbox-demo xbox-retail)
-    file(READ "${RESOT_ROOT}/source/${other}/target.h" facts)
+    set(other_src "${other}")
+    if(other STREQUAL "xbox-retail")
+        set(other_src "${RESOT_RETAIL_SOURCE}")
+    endif()
+    file(READ "${RESOT_ROOT}/source/${other_src}/target.h" facts)
     string(REGEX MATCH "#define[ \t]+RESOT_XBE_SHA256[ \t]+\"([A-Fa-f0-9]+)\"" match "${facts}")
     string(TOUPPER "${CMAKE_MATCH_1}" hash)
     string(REPLACE "xbox-" "" short "${other}")
     string(TOUPPER "${short}" short)
     set_property(SOURCE ${CMAKE_CURRENT_LIST_DIR}/src/launcher_jni.c APPEND PROPERTY
         COMPILE_DEFINITIONS "RESOT_${short}_XBE_SHA256=\"${hash}\"")
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RESOT_ROOT}/source/${other}/target.h")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RESOT_ROOT}/source/${other_src}/target.h")
 endforeach()
 # The disc is read by the launcher in Java (XisoExtractor.java), not by
 # extract-xiso: Android refuses to reopen the picked document by path.

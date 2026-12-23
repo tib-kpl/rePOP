@@ -1,8 +1,8 @@
 /* The disc identifies the data edition; executable addresses remain NTSC. */
 #include "retail_image.h"
 #include "sha256.h"
-#include "../../../source/xbox-retail/target.h"
-#include "../../../source/xbox-retail/disc_variants.h"
+#include "target.h" /* the retail source dir (xbox-retail or xbox-retail-eu) is on the include path */
+#include "disc_variants.h"
 #include <stdlib.h>
 #include <string.h>
 
